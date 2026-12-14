@@ -7,6 +7,8 @@ FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象
 - **再発行が必要** — 対象の中間 CA から、失効対象期間内に発行された証明書
 - **問題なし** — 対象外の CA、または対象 CA でも境界以降に発行された証明書
 
+**公開 URL:** https://secom-cert-reissue-checker.yuuturn5.workers.dev
+
 ![チェック結果の例](docs/screenshot.png)
 
 > 本ツールは公開情報をもとに作成した非公式のチェッカーです。セコムトラストシステムズ株式会社、国立情報学研究所、株式会社日本レジストリサービスとは関係ありません。
@@ -178,7 +180,7 @@ npm run deploy
 - Worker 名: `secom-cert-reissue-checker`
 - `dist/` を `ASSETS` binding として配信
 - `run_worker_first` で `/api/*` を Worker にルーティング
-- デプロイ後の URL は Wrangler の出力（通常は `https://secom-cert-reissue-checker.<subdomain>.workers.dev`）を確認してください
+- 現在の公開 URL は https://secom-cert-reissue-checker.yuuturn5.workers.dev です
 - 独自ドメインは Cloudflare ダッシュボードまたは `routes` 設定で追加できます
 
 本番運用では、任意の FQDN に接続する検査 API であるため、Cloudflare の Rate Limiting や Turnstile などで公開範囲・呼び出し頻度を制御することを検討してください。
