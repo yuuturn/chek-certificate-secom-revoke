@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+.npm-cache/
+.tmp/
+.config/
+coverage/
+*.log
+.DS_Store
