@@ -1,0 +1,226 @@
+# SECOM サーバー証明書 再発行チェッカー
+
+SECOM Trust Systems のシリアル番号生成不備（[Mozilla Bugzilla 2096366](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366)）により失効対象となる **SSL/TLS サーバー証明書** かどうかを判定する、Cloudflare Workers 上の非公式チェッカーです。
+
+FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象サイトの 443 番へ直接 TLS 接続し、サーバーが提示した証明書チェーンを取得します。リーフ証明書の issuer CN と notBefore（有効期間の開始日時）を、対象中間 CA と発行日時の境界に照合して、次のどちらかを表示します。
+
+- **再発行が必要** — 対象の中間 CA から、失効対象期間内に発行された証明書
+- **問題なし** — 対象外の CA、または対象 CA でも境界以降に発行された証明書
+
+![チェック結果の例](docs/screenshot.png)
+
+> 本ツールは公開情報をもとに作成した非公式のチェッカーです。セコムトラストシステムズ株式会社、国立情報学研究所、株式会社日本レジストリサービスとは関係ありません。
+
+## 判定ルール
+
+1. リーフ証明書の issuer DN から CN を取り出す。
+2. CN が Bugzilla 2096366 に記載された対象中間 CA のいずれかに一致するか確認する。
+3. 一致した CA について、証明書の `notBefore` がその CA の境界日時より **厳密に前** なら「再発行が必要」とする。
+4. 中間 CA が対象外、または `notBefore` が境界以降なら「問題なし」とする。
+
+対象証明書の失効予定日は **2026年12月19日（土）** です。JPRS は同日 0:00 までと案内しています。失効処理の実施時刻は発行元によって指定できません。
+
+### 対象中間 CA と境界
+
+Bugzilla 2096366 に記載された 15 件の中間 CA を扱っています。このうちサイトチェッカーで通常使用されるサーバー証明書用は 13 件です。
+
+| ブランド | 中間 CA 名（CN） | 種別 | 境界（JST） |
+| --- | --- | --- | --- |
+| SECOM | SECOM Passport for Web SR 3.0 CA | TLS | 2026-11-05 19:57 より前 |
+| SECOM | SECOM Passport for Web OV RSA CA 2024 | TLS | 2026-11-05 19:57 より前 |
+| SECOM | SECOM Passport for Web OV ECC CA 2024 | TLS | 2026-11-05 19:57 より前 |
+| JPRS | JPRS Organization Validation Authority - G4 | TLS | 2026-11-05 23:00 より前 |
+| JPRS | JPRS Domain Validation Authority - G4 | TLS | 2026-11-05 23:00 より前 |
+| JPRS | JPRS OV RSA CA 2024 G1 | TLS | 2026-11-05 23:00 より前 |
+| JPRS | JPRS OV ECC CA 2024 G1 | TLS | 2026-11-05 23:00 より前 |
+| JPRS | JPRS DV RSA CA 2024 G1 | TLS | 2026-11-05 23:00 より前 |
+| JPRS | JPRS DV ECC CA 2024 G1 | TLS | 2026-11-05 23:00 より前 |
+| NII | NII Open Domain CA - G8 RSA | TLS | 2026-11-05 19:57 より前 |
+| NII | NII Open Domain CA - G8 ECC | TLS | 2026-11-05 19:57 より前 |
+| NII | NII Open Domain CA - G7 RSA | TLS | 2026-11-05 19:57 より前 |
+| NII | NII Open Domain CA - G7 ECC | TLS | 2026-11-05 19:57 より前 |
+| SECOM | SECOM Passport for PublicID SMIME RSA CA 2023 | S/MIME | 2026-11-05 22:00 より前 |
+| SECOM | SECOM Passport for PublicID SMIME RSA CA 2024 | S/MIME | 2026-11-05 22:00 より前 |
+
+**JPRS の境界について:** SECOM の Bugzilla には TLS 環境の是正完了が 2026-11-05 19:57 JST と記載されていますが、JPRS の告知は 2026-11-05 23:00 JST より前を対象としています。このツールは JPRS の告知を優先して 23:00 JST を境界とし、19:57〜23:00 JST に発行された JPRS 証明書には安全側の判定である旨を注記します。S/MIME 用の 2 中間 CA はサイトチェックの主対象ではありませんが、発見した場合は同じルールで判定します。
+
+## チェック方法の詳細
+
+Cloudflare Workers の `fetch()` や `cloudflare:sockets` の TLS 接続からは、ピア証明書を取得できません。そこで Worker は `cloudflare:sockets` でプレーン TCP を開き、`worker/tls/client.ts` で TLS ハンドシェイクを自分で行います。
+
+- **TLS 1.2** — ServerHello の後に平文で送られる Certificate メッセージからチェーンを取得
+- **TLS 1.3** — ECDH（secp256r1）の key share からハンドシェイクトラフィックキーを導出し、暗号化された Certificate メッセージを復号
+- 対応 TLS は 1.2 と 1.3、鍵交換は secp256r1 の P-256 key share のみ
+- サーバー証明書の署名検証、ルート CA までの信頼検証、OCSP/CRL の確認は行わない
+- ハンドシェイクは Certificate を受け取った時点で終了し、接続を閉じる
+- 証明書の issuer/notBefore は Workers の `node:crypto` の `X509Certificate` で解析
+
+## 制約と注意事項
+
+- 対象は公開 FQDN のポート 443 のみです。IPv4/IPv6 アドレス、443 以外のポート、パスを含む URL は指定できません。
+- TLS 1.2 または TLS 1.3 に対応している必要があります。TLS 1.3 で secp256r1 以外の key share を要求する HelloRetryRequest には対応していません。
+- CDN やリバースプロキシが TLS を終端している場合、オリジン証明書ではなく CDN 等が提示する証明書を判定します。
+- **Cloudflare でプロキシされた FQDN** は、Cloudflare Worker の outbound TCP 制限（Cloudflare IP レンジ宛の接続不可）により判定できない場合があります。この場合はエラーになります。
+- 証明書チェーンの信頼性は検証しません。検査時点でサーバーが提示したリーフ証明書の issuer と有効期間開始日時のみを見ます。
+- 有効期限切れの証明書には注記を表示しますが、インシデントの対象期間判定は `notBefore` で行います。失効済みかどうかは OCSP/CRL を確認していません。
+- 判定は公開情報に基づく参考情報です。最終的な対象可否は、各発行元の案内や発行済み証明書一覧で確認してください。
+
+## 技術構成
+
+- **Astro 7** — 静的サイト生成（`output: 'static'`）
+- **React 19 + Radix UI Themes 3** — フォーム、ボタン、カード、Callout、DataList、Table などのアクセシブルな UI
+- **Cloudflare Workers** — `worker/index.ts` が `/api/check` と `/api/health` を処理し、それ以外は静的アセットの `ASSETS` binding に委譲
+- **Wrangler 4** — Worker のビルド／デプロイ
+- **Vitest 5** — 判定ロジック、X.509 解析、TLS 1.2/1.3 のローカルサーバーを使ったチェーン取得、HTTP ハンドラーのテスト
+
+リクエストボディは 4 KiB に制限し、`Content-Type: application/json` を必須にしています。ブラウザー以外のクロスオリジン読み取りを許可する CORS ヘッダーは返しません。HTML の入力値は React のテキストとして描画します。
+
+## API
+
+### `POST /api/check`
+
+リクエスト:
+
+```json
+{ "hostname": "www.example.ac.jp" }
+```
+
+成功時は `200` と判定結果を返します。対象証明書でも `200` です。
+
+```json
+{
+  "ok": true,
+  "hostname": "www.example.ac.jp",
+  "verdict": "reissue-required",
+  "verdictLabel": "再発行が必要",
+  "reason": "affected-ca-before-cutoff",
+  "matchedCa": {
+    "cn": "NII Open Domain CA - G8 RSA",
+    "brand": "NII",
+    "certificateType": "TLS",
+    "cutoffUtc": "2026-11-05T10:57:00.000Z",
+    "cutoffJstLabel": "2026年11月5日 19:57 JST",
+    "noticeUrl": "https://certs.nii.ac.jp/news/20261212"
+  },
+  "notes": [],
+  "certificate": {
+    "issuer": "C=JP\nO=SECOM Trust Systems Co., Ltd.\nCN=NII Open Domain CA - G8 RSA",
+    "issuerCn": "NII Open Domain CA - G8 RSA",
+    "issuerOrganization": "SECOM Trust Systems Co., Ltd.",
+    "subject": "CN=www.example.ac.jp",
+    "subjectCn": "www.example.ac.jp",
+    "notBefore": "2026-01-01T00:00:00.000Z",
+    "notAfter": "2027-04-01T00:00:00.000Z",
+    "serialNumber": "0123456789ABCDEF",
+    "fingerprintSha256": "AA:BB:...",
+    "chainLength": 3,
+    "intermediateSubjectCn": "NII Open Domain CA - G8 RSA",
+    "expired": false
+  },
+  "tlsProtocol": "TLS 1.3",
+  "checkedAt": "2026-12-15T00:00:00.000Z"
+}
+```
+
+`reason` は次のいずれかです。
+
+| reason | 意味 |
+| --- | --- |
+| `affected-ca-before-cutoff` | 対象 CA に一致し、発行日時が境界より前 |
+| `affected-ca-after-cutoff` | 対象 CA に一致するが、発行日時が境界以降 |
+| `issuer-not-affected` | issuer CN が対象 CA に一致しない |
+
+失敗時は `{ "ok": false, "code": "...", "error": "..." }` を返します。主なコードは `INVALID_HOSTNAME`（400）、`BAD_REQUEST`（400）、`PAYLOAD_TOO_LARGE`（413）、`TLS_TIMEOUT`（504）、`TLS_CONNECTION_FAILED`（502）、`TLS_UNSUPPORTED`（502）、`TLS_HANDSHAKE_FAILED`（502）、`CERTIFICATE_PARSE_FAILED`（502）、`INTERNAL_ERROR`（500）です。
+
+### `GET /api/health`
+
+Worker の起動確認用です。`{ "ok": true, "service": "secom-cert-reissue-checker", "now": "..." }` を返します。
+
+## 開発
+
+Node.js 22.23.4 以上（動作確認は Node.js 24）が必要です。
+
+```bash
+npm install
+
+# UI だけを Astro dev で確認する（/api は動きません）
+npm run dev
+
+# 静的サイトをビルドして Worker ごとローカル実行する（フルスタック確認用）
+npm run preview
+
+# 型と Astro ファイルのチェック、テスト、本番ビルド
+npm run check
+npm test
+npm run build
+
+# Worker バンドルの検証（デプロイなし）
+npm run deploy:dry-run
+```
+
+`npm run preview` は `astro build` の後に `wrangler dev` を起動します。既定では `http://127.0.0.1:8787` で待ち受けます。Astro の `npm run dev` は API Worker を起動しないため、フォームから `/api/check` を呼ぶ確認には `npm run preview` を使ってください。
+
+テスト用の証明書と秘密鍵は `tests/fixtures/` にあります。テスト専用で、対応する CA は実際の SECOM とは無関係です。秘密鍵を本番や実サイトの検証に使わないでください。
+
+## Cloudflare Workers へのデプロイ
+
+Wrangler の認証情報を用意してから、リポジトリのルートで実行します。
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+または、Workers Scripts の編集権限がある API トークンを `CLOUDFLARE_API_TOKEN` に設定して `npm run deploy` を実行します。デプロイ設定は [wrangler.jsonc](wrangler.jsonc) にあります。
+
+- Worker 名: `secom-cert-reissue-checker`
+- `dist/` を `ASSETS` binding として配信
+- `run_worker_first` で `/api/*` を Worker にルーティング
+- デプロイ後の URL は Wrangler の出力（通常は `https://secom-cert-reissue-checker.<subdomain>.workers.dev`）を確認してください
+- 独自ドメインは Cloudflare ダッシュボードまたは `routes` 設定で追加できます
+
+本番運用では、任意の FQDN に接続する検査 API であるため、Cloudflare の Rate Limiting や Turnstile などで公開範囲・呼び出し頻度を制御することを検討してください。
+
+## GitHub のセキュリティ設定
+
+リポジトリの公開後に、GitHub Security Lab の [`gh secure`](https://github.com/GitHubSecurityLab/gh-secure) でブランチ保護、脆弱性報告、秘密スキャン、Dependabot、CodeQL を有効化しています。
+
+```bash
+gh secure --repo yuuturn/chek-certificate-secom-revoke --yes
+gh secure status --repo yuuturn/chek-certificate-secom-revoke
+```
+
+## 公式情報
+
+- [Mozilla Bugzilla 2096366 — SECOM: Predictable subscriber certificate serial numbers](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366)
+- [セコムトラストシステムズ — SSL/TLS サーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い（2026.12.12）](https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/)
+- [NII UPKI 電子証明書発行サービス — 証明書の失効と再発行のお願い（2026-12-12）](https://certs.nii.ac.jp/news/20261212)
+- [JPRS — サーバー証明書のシリアル番号に関するインシデントに伴う失効対応（2026-12-13）](https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html)
+
+## ディレクトリ構成
+
+```text
+.
+├── src/                     # Astro / React / Radix UI
+│   ├── components/Checker.tsx
+│   ├── layouts/Layout.astro
+│   ├── pages/index.astro
+│   └── styles/global.css
+├── shared/                  # フロントと Worker で共有するルール
+│   ├── dn.ts                # issuer DN の CN/O 抽出
+│   ├── hostname.ts          # FQDN の正規化と検証
+│   ├── incident.ts          # 対象 CA、境界、判定
+│   └── types.ts
+├── worker/
+│   ├── index.ts             # Worker エントリー
+│   ├── http.ts              # API ルーティングと入力検証
+│   ├── check-core.ts        # 判定の組み立て
+│   ├── check.ts             # cloudflare:sockets を使う既定の入口
+│   ├── parse.ts             # node:crypto による X.509 解析
+│   ├── cf-connector.ts      # cloudflare:sockets アダプター
+│   └── tls/client.ts        # TLS 1.2/1.3 の Certificate 取得
+├── tests/                   # Vitest のテストとテスト用証明書
+├── public/                  # favicon、_headers
+├── wrangler.jsonc
+└── astro.config.mjs
+```
