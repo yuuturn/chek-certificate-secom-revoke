@@ -75,6 +75,8 @@ Cloudflare Workers の `fetch()` や `cloudflare:sockets` の TLS 接続から�
 
 リクエストボディは 4 KiB に制限し、`Content-Type: application/json` を必須にしています。ブラウザー以外のクロスオリジン読み取りを許可する CORS ヘッダーは返しません。HTML の入力値は React のテキストとして描画します。
 
+SVGO の推移依存にある既知の脆弱性を解消するため、`package.json` の `overrides` で `css-what` を 8.1.0 以上に固定しています。
+
 ## API
 
 ### `POST /api/check`
