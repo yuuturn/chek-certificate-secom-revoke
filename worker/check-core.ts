@@ -27,7 +27,7 @@ function probeFailure(error: TlsProbeError): CheckFailure {
     case 'connection':
       return failure(
         'TLS_CONNECTION_FAILED',
-        '対象サーバーに接続できませんでした。FQDNとDNS設定を確認してください。Cloudflareでプロキシされているサイトは、Cloudflare Workerの接続制限により検査できない場合があります。'
+        '対象サーバーに接続できませんでした。FQDN・ポートとDNS設定を確認してください。Cloudflareでプロキシされているサイトは、Cloudflare Workerの接続制限により検査できない場合があります。'
       );
     case 'connection-closed':
       return failure(
@@ -66,7 +66,8 @@ export async function checkHostnameWithConnector(
 
   try {
     const probe = await probeCertificateChain(normalized.hostname, connector, {
-      timeoutMs: options.timeoutMs ?? 8000
+      timeoutMs: options.timeoutMs ?? 8000,
+      port: normalized.port
     });
     const certificate = parseCertificateChain(probe.chain, now);
     const classification = classifyCertificate({
@@ -82,6 +83,7 @@ export async function checkHostnameWithConnector(
     return {
       ok: true,
       hostname: normalized.hostname,
+      port: normalized.port,
       verdict: classification.verdict,
       verdictLabel: VERDICT_LABELS[classification.verdict],
       reason: classification.reason,

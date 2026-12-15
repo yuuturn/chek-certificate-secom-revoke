@@ -32,6 +32,7 @@ export interface CertificateSummary {
 export interface CheckSuccess {
   ok: true;
   hostname: string;
+  port: number;
   verdict: Verdict;
   verdictLabel: string;
   reason: VerdictReason;

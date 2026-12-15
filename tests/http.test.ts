@@ -5,6 +5,7 @@ import { createFetchHandler, type AssetsFetcher } from '../worker/http';
 const SUCCESS: CheckSuccess = {
   ok: true,
   hostname: 'example.com',
+  port: 443,
   verdict: 'no-issue',
   verdictLabel: '問題なし',
   reason: 'issuer-not-affected',
@@ -113,6 +114,14 @@ describe('Worker HTTP handler', () => {
       verdictLabel: '問題なし'
     });
     expect(response.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('passes a hostname with a port to the checker', async () => {
+    const { handler, check } = makeHandler();
+    const response = await handler(post('{"hostname":"www.example.com:8443"}'));
+
+    expect(response.status).toBe(200);
+    expect(check).toHaveBeenCalledWith('www.example.com:8443');
   });
 
   it.each([

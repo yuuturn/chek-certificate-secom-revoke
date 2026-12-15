@@ -50,6 +50,7 @@ export interface TlsProbeResult {
 
 export interface TlsProbeOptions {
   timeoutMs?: number;
+  port?: number;
 }
 
 const MAX_RECORD_PAYLOAD = 16384 + 2048;
@@ -855,8 +856,9 @@ async function runHandshake(socket: SocketLike, hello: ClientHello): Promise<Tls
 }
 
 /**
- * Connects to `hostname:443`, negotiates TLS 1.3 or TLS 1.2, and returns the
- * DER-encoded certificate chain sent by the server.
+ * Connects to `hostname:port` (443 by default), negotiates TLS 1.3 or TLS 1.2,
+ * and returns the DER-encoded certificate chain sent by the server. SNI always
+ * uses the hostname without the port.
  */
 export async function probeCertificateChain(
   hostname: string,
@@ -864,6 +866,7 @@ export async function probeCertificateChain(
   options: TlsProbeOptions = {}
 ): Promise<TlsProbeResult> {
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const port = options.port ?? 443;
   let hello: ClientHello;
   try {
     hello = await buildClientHello(hostname);
@@ -878,7 +881,7 @@ export async function probeCertificateChain(
 
   let socket: SocketLike;
   try {
-    socket = connector(hostname, 443);
+    socket = connector(hostname, port);
   } catch (error) {
     throw new TlsProbeError('connection', 'TLS接続を開始できませんでした。', { cause: error });
   }
