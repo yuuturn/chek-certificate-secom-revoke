@@ -69,10 +69,10 @@ Cloudflare Workers の `fetch()` や `cloudflare:sockets` の TLS 接続から�
 
 ## 技術構成
 
-- **Astro 7** — 静的サイト生成（`output: 'static'`）
+- **Astro 7 + @astrojs/cloudflare** — ページを prerender し、Cloudflare adapter で Build Output を生成
 - **React 19 + Radix UI Themes 3** — フォーム、ボタン、カード、Callout、DataList、Table などのアクセシブルな UI
-- **Cloudflare Workers** — `worker/index.ts` が `/api/check` と `/api/health` を処理し、それ以外は静的アセットの `ASSETS` binding に委譲
-- **Wrangler 4** — Worker のビルド／デプロイ
+- **Cloudflare Workers** — `worker/index.ts` が `/api/check` と `/api/health` を処理し、それ以外のリクエストは Astro の Cloudflare handler に委譲
+- **Cloudflare CLI (`cf`)** — `cf build` / `cf deploy` で Worker と静的アセットをビルド・デプロイ
 - **Vitest 5** — 判定ロジック、X.509 解析、TLS 1.2/1.3 のローカルサーバーを使ったチェーン取得、HTTP ハンドラーのテスト
 
 リクエストボディは 4 KiB に制限し、`Content-Type: application/json` を必須にしています。ブラウザー以外のクロスオリジン読み取りを許可する CORS ヘッダーは返しません。HTML の入力値は React のテキストとして描画します。
@@ -147,41 +147,48 @@ Node.js 22.23.4 以上（動作確認は Node.js 24）が必要です。
 ```bash
 npm install
 
-# UI だけを Astro dev で確認する（/api は動きません）
+# Cloudflare Workers ランタイムで UI と API をローカル実行する
 npm run dev
 
-# 静的サイトをビルドして Worker ごとローカル実行する（フルスタック確認用）
-npm run preview
-
-# 型と Astro ファイルのチェック、テスト、本番ビルド
+# 型と Astro ファイルのチェック、テスト、ビルド
 npm run check
 npm test
 npm run build
 
-# Worker バンドルの検証（デプロイなし）
+# Build Output の検証（デプロイなし）
 npm run deploy:dry-run
 ```
 
-`npm run preview` は `astro build` の後に `wrangler dev` を起動します。既定では `http://127.0.0.1:8787` で待ち受けます。Astro の `npm run dev` は API Worker を起動しないため、フォームから `/api/check` を呼ぶ確認には `npm run preview` を使ってください。
+`npm run dev` は `cf dev` を実行し、Astro の Cloudflare adapter を通じて UI と API Worker を同じ Workers ランタイムで起動します。既定では `http://localhost:4321` で待ち受けます。`npm run build` は `cf build` を実行し、`.cloudflare/output/v1/` に Build Output を生成します。`npm run check` と `npm run typecheck` は先に `cf workers types` で型を生成します。
 
 テスト用の証明書と秘密鍵は `tests/fixtures/` にあります。テスト専用で、対応する CA は実際の SECOM とは無関係です。秘密鍵を本番や実サイトの検証に使わないでください。
 
 ## Cloudflare Workers へのデプロイ
 
-Wrangler の認証情報を用意してから、リポジトリのルートで実行します。
+GitHub の `main` ブランチへ push すると、Cloudflare Workers Builds が Cloudflare 上でビルドとデプロイを実行します。Workers Builds の Git 接続とビルド設定は Cloudflare 側で管理し、Worker の設定は [cloudflare.config.ts](cloudflare.config.ts) に、Astro の設定は [astro.config.mjs](astro.config.mjs) にあります。
+
+- 対象リポジトリ: `yuuturn/chek-certificate-secom-revoke`
+- 対象ブランチ: `main`
+- ビルドコマンド: `npm run build`（`cf build`）
+- デプロイコマンド: `npx cf deploy --prebuilt`
+
+初回は Cloudflare ダッシュボードの Workers & Pages → 対象 Worker → Settings → Builds から GitHub を接続し、上記のビルド／デプロイコマンドを設定します。デプロイには Cloudflare が自動生成するビルドトークンを使用します。
+
+手元から手動でデプロイする場合は、Cloudflare CLI の認証情報を用意してから、リポジトリのルートで実行します。
 
 ```bash
-npx wrangler login
+npx cf auth login
 npm run deploy
 ```
 
-または、Workers Scripts の編集権限がある API トークンを `CLOUDFLARE_API_TOKEN` に設定して `npm run deploy` を実行します。デプロイ設定は [wrangler.jsonc](wrangler.jsonc) にあります。
+または、Workers Scripts の編集権限がある API トークンを `CLOUDFLARE_API_TOKEN` に、対象アカウントを `CLOUDFLARE_ACCOUNT_ID` に設定して `npm run deploy` を実行します。
 
 - Worker 名: `secom-cert-reissue-checker`
-- `dist/` を `ASSETS` binding として配信
-- `run_worker_first` で `/api/*` を Worker にルーティング
+- Astro が prerender した静的ファイルを `ASSETS` binding として配信
+- `cloudflare.config.ts` の `assets.runWorkerFirst` で `/api/*` を Worker にルーティング
+- Worker のエントリーは `worker/index.ts`
 - 現在の公開 URL は https://secom-cert-reissue-checker.yuuturn5.workers.dev です
-- 独自ドメインは Cloudflare ダッシュボードまたは `routes` 設定で追加できます
+- 独自ドメインは Cloudflare ダッシュボードで追加できます
 
 本番運用では、任意の FQDN に接続する検査 API であるため、Cloudflare の Rate Limiting や Turnstile などで公開範囲・呼び出し頻度を制御することを検討してください。
 
@@ -239,6 +246,6 @@ gh secure status --repo yuuturn/chek-certificate-secom-revoke
 ├── analysis/                # 調査資料
 │   └── bugzilla-2096366-tls/ # TLS.zip の CN 調査結果
 ├── public/                  # favicon、_headers
-├── wrangler.jsonc
-└── astro.config.mjs
+├── cloudflare.config.ts     # Worker 設定とバインディング
+└── astro.config.mjs         # Astro と Cloudflare adapter の設定
 ```

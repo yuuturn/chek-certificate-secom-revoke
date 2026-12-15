@@ -1,10 +1,15 @@
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 
-// The site is fully static and is deployed together with the API Worker.
-// `wrangler.jsonc` serves the generated `dist/` files through the ASSETS binding.
+// Astro builds the static page and the Cloudflare adapter produces the Build
+// Output that `cf` deploys together with the API Worker.
 export default defineConfig({
-  output: 'static',
+  output: 'server',
+  session: false,
+  adapter: cloudflare({
+    imageService: 'passthrough'
+  }),
   integrations: [react()],
   devToolbar: {
     enabled: false
