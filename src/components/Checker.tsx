@@ -248,7 +248,7 @@ export default function Checker() {
                       aria-describedby={describedBy}
                     />
                     <Text as="p" id={hintId} className="hint">
-                      https:// は不要です。ポートは example.com:8443 のように指定でき、省略時は443番にTLS接続して、サーバーが提示している証明書を確認します。
+                      https:// は省略できます。https://example.com:8443 や example.com:8443 の形式で入力でき、ポート省略時は443番にTLS接続して、サーバーが提示している証明書を確認します。
                     </Text>
                     {error && (
                       <Callout.Root

@@ -9,6 +9,8 @@ describe('normalizeHostname', () => {
     ['example.com:443', 'example.com', 443],
     ['example.com:8443', 'example.com', 8443],
     ['https://example.com/', 'example.com', 443],
+    ['https://example.com:8443', 'example.com', 8443],
+    ['https://EXAMPLE.COM:8443/', 'example.com', 8443],
     ['https://example.com:8443/', 'example.com', 8443],
     ['http://example.com:443', 'example.com', 443],
     ['example.com:1', 'example.com', 1],
