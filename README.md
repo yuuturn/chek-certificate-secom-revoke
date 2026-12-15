@@ -172,7 +172,7 @@ GitHub の `main` ブランチへ push すると、Cloudflare Workers Builds が
 - ビルドコマンド: `npm run build`（`cf build`）
 - デプロイコマンド: `npx cf deploy --prebuilt`
 
-初回は Cloudflare ダッシュボードの Workers & Pages → 対象 Worker → Settings → Builds から GitHub を接続し、上記のビルド／デプロイコマンドを設定します。デプロイには Cloudflare が自動生成するビルドトークンを使用します。
+初回は Cloudflare ダッシュボードの Workers & Pages → 対象 Worker → Settings → Builds から GitHub を接続し、上記のビルド／デプロイコマンドを設定します。デプロイには Cloudflare のビルドトークンを使用します。
 
 手元から手動でデプロイする場合は、Cloudflare CLI の認証情報を用意してから、リポジトリのルートで実行します。
 
