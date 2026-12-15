@@ -201,6 +201,18 @@ gh secure status --repo yuuturn/chek-certificate-secom-revoke
 - [NII UPKI 電子証明書発行サービス — 証明書の失効と再発行のお願い（2026-12-12）](https://certs.nii.ac.jp/news/20261212)
 - [JPRS — サーバー証明書のシリアル番号に関するインシデントに伴う失効対応（2026-12-13）](https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html)
 
+## 調査資料
+
+2026-12-16 時点で、Bugzilla 2096366 の `TLS.zip` に収録された 152,917 件の SHA-256 を crt.sh と ctlogs.dev で照合した調査結果を [analysis/bugzilla-2096366-tls/summary.md](analysis/bugzilla-2096366-tls/summary.md) に置いています。
+
+- TLS.txt の SHA-256: 152,917 件
+- Common Name を取得できた件数: **57,101 件**（crt.sh 57,094 件、[ctlogs.dev](https://ctlogs.dev/) 7 件）
+- 未取得: 95,816 件
+- ユニーク Common Name: 55,747 件
+- 取得元: [crt.sh](https://crt.sh/) の公開 PostgreSQL リードレプリカ、[ctlogs.dev](https://ctlogs.dev/)（無料プラン）
+
+無料プランのクレジット上限と、CT 上に最終証明書が存在しない証明書があるため、全件の Common Name は取得できていません。調査の制約とファイル一覧は [summary.md](analysis/bugzilla-2096366-tls/summary.md) を参照してください。
+
 ## ディレクトリ構成
 
 ```text
@@ -224,6 +236,8 @@ gh secure status --repo yuuturn/chek-certificate-secom-revoke
 │   ├── cf-connector.ts      # cloudflare:sockets アダプター
 │   └── tls/client.ts        # TLS 1.2/1.3 の Certificate 取得
 ├── tests/                   # Vitest のテストとテスト用証明書
+├── analysis/                # 調査資料
+│   └── bugzilla-2096366-tls/ # TLS.zip の CN 調査結果
 ├── public/                  # favicon、_headers
 ├── wrangler.jsonc
 └── astro.config.mjs
