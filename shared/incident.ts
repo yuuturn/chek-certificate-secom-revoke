@@ -19,8 +19,6 @@ export const SMIME_REMEDIATION_UTC = '2026-11-05T13:00:00.000Z';
 export const JPRS_NOTICE_CUTOFF_UTC = '2026-11-05T14:00:00.000Z';
 
 export const INCIDENT_DEADLINE_LABEL = '2026年12月19日（土）';
-export const INCIDENT_DEADLINE_DETAIL =
-  'JPRSは2026年12月19日0:00までと案内しています。失効処理の実施時刻は指定できません。';
 
 export const INCIDENT_SOURCES = [
   {

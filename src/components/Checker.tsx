@@ -31,7 +31,6 @@ import {
 import '@radix-ui/themes/styles.css';
 import {
   AFFECTED_CAS,
-  INCIDENT_DEADLINE_DETAIL,
   INCIDENT_DEADLINE_LABEL,
   INCIDENT_SOURCES,
   type CaBrand
@@ -153,7 +152,7 @@ export default function Checker() {
   const describedBy = error ? `${hintId} ${errorId}` : hintId;
 
   return (
-    <Theme asChild appearance="light" accentColor="teal" grayColor="slate" radius="large">
+    <Theme asChild appearance="light" accentColor="teal" grayColor="slate" radius="none">
       <div className="site-shell">
         <header className="site-header">
           <Container size="3" px={{ initial: '4', sm: '5' }}>
@@ -189,15 +188,8 @@ export default function Checker() {
         <main>
           <Container size="3" px={{ initial: '4', sm: '5' }} className="layout-main">
             <section className="hero">
-              <Flex align="center" gap="2" wrap="wrap" mb="3">
-                <Badge color="red" variant="soft" radius="full" size="2">
-                  失効予定日 {INCIDENT_DEADLINE_LABEL}
-                </Badge>
-                <Badge color="gray" variant="soft" radius="full" size="2">
-                  2026年11月のSECOMインシデント
-                </Badge>
-              </Flex>
               <Heading as="h1" size={{ initial: '8', sm: '9' }} className="hero-title">
+                <span className="hero-kicker">非公式</span>
                 <span style={{ display: 'block' }}>サーバー証明書</span>
                 <span style={{ display: 'block' }}>再発行チェッカー</span>
               </Heading>
@@ -211,8 +203,7 @@ export default function Checker() {
                 <ExclamationTriangleIcon width={16} height={16} aria-hidden="true" />
               </Callout.Icon>
               <Callout.Text>
-                <Text weight="bold">対象証明書は2026年12月19日（土）に失効予定です。</Text>{' '}
-                {INCIDENT_DEADLINE_DETAIL}
+                <Text weight="bold">対象証明書は2026年12月19日（土）に失効予定です。</Text>
               </Callout.Text>
             </Callout.Root>
 
@@ -340,7 +331,6 @@ export default function Checker() {
                           color={affected ? 'red' : 'green'}
                           size="2"
                           variant="soft"
-                          radius="full"
                         >
                           {result.verdictLabel}
                         </Badge>
