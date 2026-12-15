@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { checkHostnameWithConnector } from '../worker/check-core';
 import { probeCertificateChain } from '../worker/tls/client';
 import { readFixtureText, pemCertificateToDer } from './helpers/fixtures';
-import { localConnector } from './helpers/node-connector';
+import { connectNodeSocket, localConnector } from './helpers/node-connector';
 
 const KEY = readFixtureText('test-leaf.key');
 const CHAIN = readFixtureText('test-chain.pem');
@@ -81,6 +81,28 @@ describe.each(['TLSv1.2', 'TLSv1.3'] as const)(
       );
       expect(result.certificate.chainLength).toBe(2);
       expect(result.tlsProtocol).toBe(version === 'TLSv1.2' ? 'TLS 1.2' : 'TLS 1.3');
+    });
+
+    it('connects to the port specified in the target', async () => {
+      const calls: Array<{ hostname: string; port: number }> = [];
+      const result = await checkHostnameWithConnector(
+        `example.com:${port}`,
+        (hostname, requestedPort) => {
+          calls.push({ hostname, port: requestedPort });
+          return connectNodeSocket('127.0.0.1', requestedPort);
+        },
+        {
+          timeoutMs: 5000,
+          now: () => new Date('2026-12-15T00:00:00Z')
+        }
+      );
+
+      expect(calls).toEqual([{ hostname: 'example.com', port }]);
+      expect(result.ok).toBe(true);
+      if (result.ok) {
+        expect(result.hostname).toBe('example.com');
+        expect(result.port).toBe(port);
+      }
     });
   }
 );

@@ -1,20 +1,22 @@
 export type HostnameResult =
-  | { ok: true; hostname: string }
+  | { ok: true; hostname: string; port: number }
   | { ok: false; message: string };
 
 const MAX_HOSTNAME_LENGTH = 253;
 const MAX_INPUT_LENGTH = 2048;
+
+export const DEFAULT_TLS_PORT = 443;
 
 function failure(message: string): HostnameResult {
   return { ok: false, message };
 }
 
 /**
- * Normalizes user input to an ASCII FQDN suitable for SNI and TCP connect().
+ * Normalizes user input to an ASCII FQDN and TCP port suitable for SNI and
+ * connect().
  *
- * The checker only supports public DNS hostnames on port 443. Schemes and a
- * single trailing slash are accepted for convenience; paths, queries, user
- * information and non-443 ports are rejected.
+ * Schemes and trailing slashes are accepted for convenience. When no port is
+ * specified, 443 is used. Paths, queries and user information are rejected.
  */
 export function normalizeHostname(rawInput: string): HostnameResult {
   const input = rawInput.trim();
@@ -41,15 +43,23 @@ export function normalizeHostname(rawInput: string): HostnameResult {
     return failure('ユーザー情報を含むURLには対応していません。FQDNを入力してください。');
   }
 
-  if (/:\d+$/.test(value)) {
-    if (!value.endsWith(':443')) {
-      return failure('ポートは443のみ指定できます。');
+  let port = DEFAULT_TLS_PORT;
+  const lastColon = value.lastIndexOf(':');
+  if (lastColon !== -1) {
+    const hostPart = value.slice(0, lastColon);
+    const portPart = value.slice(lastColon + 1);
+    if (hostPart.includes(':') || hostPart.startsWith('[')) {
+      return failure('IPv6アドレスには対応していません。FQDNを入力してください。');
     }
-    value = value.slice(0, -4);
-  }
-
-  if (value.includes(':')) {
-    return failure('IPv6アドレスには対応していません。FQDNを入力してください。');
+    if (!/^\d+$/.test(portPart)) {
+      return failure('ポート番号は数字で指定してください。');
+    }
+    const parsedPort = Number(portPart);
+    if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
+      return failure('ポートは1〜65535の範囲で指定してください。');
+    }
+    port = parsedPort;
+    value = hostPart;
   }
 
   if (value.endsWith('.')) {
@@ -100,5 +110,10 @@ export function normalizeHostname(rawInput: string): HostnameResult {
     return failure('公開されているFQDNを入力してください。');
   }
 
-  return { ok: true, hostname };
+  return { ok: true, hostname, port };
+}
+
+/** Formats a target for display and API input, omitting the default port. */
+export function formatHostAndPort(hostname: string, port: number): string {
+  return port === DEFAULT_TLS_PORT ? hostname : `${hostname}:${port}`;
 }

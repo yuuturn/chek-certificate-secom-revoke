@@ -35,7 +35,7 @@ import {
   INCIDENT_SOURCES,
   type CaBrand
 } from '../../shared/incident';
-import { normalizeHostname } from '../../shared/hostname';
+import { formatHostAndPort, normalizeHostname } from '../../shared/hostname';
 import type { CheckResponse, CheckSuccess } from '../../shared/types';
 
 const TLS_CAS = AFFECTED_CAS.filter((ca) => ca.certificateType === 'TLS');
@@ -110,7 +110,9 @@ export default function Checker() {
       const response = await fetch('/api/check', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ hostname: normalized.hostname }),
+        body: JSON.stringify({
+          hostname: formatHostAndPort(normalized.hostname, normalized.port)
+        }),
         signal: controller.signal
       });
 
@@ -135,7 +137,7 @@ export default function Checker() {
       }
 
       setResult(data);
-      setHostnameInput(data.hostname);
+      setHostnameInput(formatHostAndPort(data.hostname, data.port));
     } catch (requestError) {
       if (requestError instanceof DOMException && requestError.name === 'AbortError') {
         setError('チェックがタイムアウトしました。時間をおいて再度お試しください。');
@@ -246,7 +248,7 @@ export default function Checker() {
                       aria-describedby={describedBy}
                     />
                     <Text as="p" id={hintId} className="hint">
-                      https:// は不要です。ポート443にTLS接続して、サーバーが提示している証明書を確認します。
+                      https:// は省略できます。https://example.com:8443 や example.com:8443 の形式で入力でき、ポート省略時は443番にTLS接続して、サーバーが提示している証明書を確認します。
                     </Text>
                     {error && (
                       <Callout.Root
@@ -386,6 +388,10 @@ export default function Checker() {
                           </DataList.Value>
                         </DataList.Item>
                         <DataList.Item>
+                          <DataList.Label>接続ポート</DataList.Label>
+                          <DataList.Value>{result.port}</DataList.Value>
+                        </DataList.Item>
+                        <DataList.Item>
                           <DataList.Label>接続方式</DataList.Label>
                           <DataList.Value>
                             <Badge color="gray" variant="soft">
@@ -504,7 +510,7 @@ export default function Checker() {
                     </Text>
                   </Flex>
                   <Text as="p" className="step-text">
-                    対象FQDNの443番へTLS 1.2またはTLS 1.3で接続し、サーバーが提示した証明書チェーンを取得します。
+                    対象FQDNの指定ポート（省略時は443番）へTLS 1.2またはTLS 1.3で接続し、サーバーが提示した証明書チェーンを取得します。
                   </Text>
                 </Card>
                 <Card size="2" className="step-card">
@@ -591,7 +597,7 @@ export default function Checker() {
                     証明書チェーンの信頼性検証や、失効状態（OCSP/CRL）の確認は行いません。検査時点で対象サイトがTLS接続で提示したリーフ証明書の発行元と有効期間開始日時を確認します。
                   </li>
                   <li>
-                    TLS 1.2またはTLS 1.3で接続できる公開FQDNのみ対応しています。IPv4/IPv6アドレス、ポート443以外、パスを含むURLは指定できません。
+                    TLS 1.2またはTLS 1.3で接続できる公開FQDNのみ対応しています。ポートは1〜65535で指定でき、省略時は443番です。IPv4/IPv6アドレス、パスを含むURLは指定できません。
                   </li>
                   <li>
                     すでに有効期限が切れている証明書には注記を表示します。失効の実施時刻は発行元によって指定できないため、対象と判定された場合は早めに再発行してください。

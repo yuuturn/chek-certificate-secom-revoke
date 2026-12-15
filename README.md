@@ -2,7 +2,7 @@
 
 SECOM Trust Systems のシリアル番号生成不備（[Mozilla Bugzilla 2096366](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366)）により失効対象となる **SSL/TLS サーバー証明書** かどうかを判定する、Cloudflare Workers 上の非公式チェッカーです。
 
-FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象サイトの 443 番へ直接 TLS 接続し、サーバーが提示した証明書チェーンを取得します。リーフ証明書の issuer CN と notBefore（有効期間の開始日時）を、対象中間 CA と発行日時の境界に照合して、次のどちらかを表示します。
+FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象サイトの指定ポート（`example.com:8443` または `https://example.com:8443` のように指定可能。省略時は 443 番）へ直接 TLS 接続し、サーバーが提示した証明書チェーンを取得します。リーフ証明書の issuer CN と notBefore（有効期間の開始日時）を、対象中間 CA と発行日時の境界に照合して、次のどちらかを表示します。
 
 - **再発行が必要** — 対象の中間 CA から、失効対象期間内に発行された証明書
 - **問題なし** — 対象外の CA、または対象 CA でも境界以降に発行された証明書
@@ -59,7 +59,7 @@ Cloudflare Workers の `fetch()` や `cloudflare:sockets` の TLS 接続から�
 
 ## 制約と注意事項
 
-- 対象は公開 FQDN のポート 443 のみです。IPv4/IPv6 アドレス、443 以外のポート、パスを含む URL は指定できません。
+- 対象は公開 FQDN です。ポートは 1〜65535 の範囲で指定でき、省略時は 443 番に接続します。SNI にはポートを除いた FQDN を使います。IPv4/IPv6 アドレス、パスを含む URL は指定できません。
 - TLS 1.2 または TLS 1.3 に対応している必要があります。TLS 1.3 で secp256r1 以外の key share を要求する HelloRetryRequest には対応していません。
 - CDN やリバースプロキシが TLS を終端している場合、オリジン証明書ではなく CDN 等が提示する証明書を判定します。
 - **Cloudflare でプロキシされた FQDN** は、Cloudflare Worker の outbound TCP 制限（Cloudflare IP レンジ宛の接続不可）により判定できない場合があります。この場合はエラーになります。
@@ -86,8 +86,10 @@ SVGO の推移依存にある既知の脆弱性を解消するため、`package.
 リクエスト:
 
 ```json
-{ "hostname": "www.example.ac.jp" }
+{ "hostname": "www.example.ac.jp:8443" }
 ```
+
+`hostname` にはポートを `:8443` のように付けて指定できます。`https://` スキーム付きの入力にも対応しています。ポートを省略すると 443 番に接続します。
 
 成功時は `200` と判定結果を返します。対象証明書でも `200` です。
 
@@ -95,6 +97,7 @@ SVGO の推移依存にある既知の脆弱性を解消するため、`package.
 {
   "ok": true,
   "hostname": "www.example.ac.jp",
+  "port": 443,
   "verdict": "reissue-required",
   "verdictLabel": "再発行が必要",
   "reason": "affected-ca-before-cutoff",
