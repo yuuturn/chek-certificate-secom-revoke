@@ -165,7 +165,7 @@ export default function Checker() {
                 </span>
                 <Box>
                   <Text as="p" className="brand-name">
-                    SECOM 証明書チェッカー
+                    SECOM(セコムパスポート・JPRS・NII UPKI)証明書チェッカー
                   </Text>
                   <Text as="p" size="1" color="gray" className="brand-sub">
                     非公式・公開情報ベース
