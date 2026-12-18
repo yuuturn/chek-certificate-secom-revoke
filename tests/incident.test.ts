@@ -6,6 +6,7 @@ import {
   findAffectedCa,
   JPRS_MARGIN_NOTE,
   JPRS_NOTICE_CUTOFF_UTC,
+  REVOCATION_SCHEDULES,
   SMIME_REMEDIATION_UTC,
   TLS_REMEDIATION_UTC,
   VERDICT_LABELS
@@ -38,6 +39,31 @@ describe('affected CA catalogue', () => {
     for (const ca of jprsCas) {
       expect(ca.cutoffUtc).toBe(JPRS_NOTICE_CUTOFF_UTC);
     }
+  });
+});
+
+describe('revocation schedules', () => {
+  it('reflects the JPRS schedule revised on 2026-12-18', () => {
+    const jprs = REVOCATION_SCHEDULES.JPRS;
+    expect(jprs.recommendedByLabel).toBe('2026年12月19日（土）');
+    expect(jprs.displayLabel).toBe('2026年12月19日（土）〜2026年12月26日（土）');
+    expect(jprs.entries.map((entry) => entry.dateLabel)).toEqual([
+      '2026年12月19日（土）',
+      '2026年12月22日（火）',
+      '2026年12月26日（土）'
+    ]);
+  });
+
+  it('keeps the SECOM public date at 2026-12-19 and notes the extension to 2026-12-26', () => {
+    expect(REVOCATION_SCHEDULES.SECOM.displayLabel).toContain('2026年12月19日（土）');
+    expect(REVOCATION_SCHEDULES.SECOM.entries.map((entry) => entry.dateLabel)).toEqual([
+      '2026年12月19日（土）',
+      '2026年12月26日（土）'
+    ]);
+  });
+
+  it('keeps the NII UPKI date at 2026-12-19 as of 2026-12-17', () => {
+    expect(REVOCATION_SCHEDULES.NII.displayLabel).toBe('2026年12月19日（土）');
   });
 });
 
@@ -99,6 +125,40 @@ describe('classifyCertificate', () => {
 
     expect(result.verdict).toBe('reissue-required');
     expect(result.notes).toContain(JPRS_MARGIN_NOTE);
+  });
+
+  it('adds the revised JPRS revocation schedule note to affected JPRS certificates', () => {
+    const result = classifyCertificate({
+      issuer: issuerFor('JPRS OV RSA CA 2024 G1'),
+      notBefore: new Date('2026-11-05T10:00:00Z')
+    });
+
+    expect(result.verdict).toBe('reissue-required');
+    expect(
+      result.notes.some((note) => note.includes('2026年12月18日付で失効スケジュールを変更'))
+    ).toBe(true);
+  });
+
+  it('adds the SECOM extension note to affected SECOM certificates', () => {
+    const result = classifyCertificate({
+      issuer: issuerFor('SECOM Passport for Web OV RSA CA 2024'),
+      notBefore: new Date('2026-11-05T10:00:00Z')
+    });
+
+    expect(result.verdict).toBe('reissue-required');
+    expect(
+      result.notes.some((note) => note.includes('2026年12月26日（土）までに失効'))
+    ).toBe(true);
+  });
+
+  it('does not add revocation schedule notes to affected NII certificates', () => {
+    const result = classifyCertificate({
+      issuer: issuerFor('NII Open Domain CA - G8 RSA'),
+      notBefore: new Date('2026-11-05T10:00:00Z')
+    });
+
+    expect(result.verdict).toBe('reissue-required');
+    expect(result.notes).toEqual([]);
   });
 
   it('does not add the JPRS margin note before the Bugzilla cutoff', () => {
