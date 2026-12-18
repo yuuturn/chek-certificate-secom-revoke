@@ -20,7 +20,9 @@ FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象
 3. 一致した CA について、証明書の `notBefore` がその CA の境界日時より **厳密に前** なら「再発行が必要」とする。
 4. 中間 CA が対象外、または `notBefore` が境界以降なら「問題なし」とする。
 
-対象証明書の失効予定日は **2026年12月19日（土）** です。JPRS は同日 0:00 までと案内しています。失効処理の実施時刻は発行元によって指定できません。
+対象証明書の失効予定日は、発行元や証明書の利用状況によって異なります。JPRS は 2026年12月18日付でスケジュールを変更し、ACME対応版で発行されたものと、従来版で再発行・更新発行が完了しているものは **2026年12月19日（土）**、それ以外の従来版は **2026年12月22日（火）**、人命・重要インフラ等への重大な影響が確認できたものは **2026年12月26日（土）** に失効すると案内しています。SECOM（セコムパスポート）の公開告知と NII UPKI のお知らせは **2026年12月19日（土）** のままです（SECOM は Mozilla Bugzilla 2104473 の 2026年12月18日更新で、人命・重要インフラ等に該当する証明書を 2026年12月26日（土）まで延期する場合があるとしています）。
+
+このチェッカーはサーバーが提示した証明書の issuer と notBefore のみを確認しており、発行版（ACME対応版・従来版）や再発行の完了状況、人命・重要インフラ等への影響は判別できません。そのため、対象と判定された場合は、最も早い **2026年12月19日（土）** までの再発行・入れ替えを推奨します。失効処理の実施時刻は発行元によって指定できません。
 
 ### 対象中間 CA と境界
 
@@ -207,9 +209,11 @@ gh secure status --repo yuuturn/chek-certificate-secom-revoke
 ## 公式情報
 
 - [Mozilla Bugzilla 2096366 — SECOM: Predictable subscriber certificate serial numbers](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366)
+- [Mozilla Bugzilla 2104473 — SECOM: Delayed revocation of TLS and S/MIME subscriber certificates with predictable serial numbers](https://bugzilla.mozilla.org/show_bug.cgi?id=2104473)
 - [セコムトラストシステムズ — SSL/TLS サーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い（2026.12.12）](https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/)
 - [NII UPKI 電子証明書発行サービス — 証明書の失効と再発行のお願い（2026-12-12）](https://certs.nii.ac.jp/news/20261212)
-- [JPRS — サーバー証明書のシリアル番号に関するインシデントに伴う失効対応（2026-12-13）](https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html)
+- [NII UPKI 電子証明書発行サービス — 12月19日（土）の証明書失効に向けた、入れ替えの最終確認のお願い（2026-12-17）](https://certs.nii.ac.jp/news/20261217)
+- [JPRS — サーバー証明書のシリアル番号に関するインシデントに伴う失効対応（2026-12-13、2026-12-18更新）](https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html)
 
 ## 調査資料
 

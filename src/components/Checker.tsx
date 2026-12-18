@@ -32,13 +32,17 @@ import '@radix-ui/themes/styles.css';
 import {
   AFFECTED_CAS,
   INCIDENT_DEADLINE_LABEL,
+  INCIDENT_DEADLINE_SUMMARY_LABEL,
   INCIDENT_SOURCES,
+  INCIDENT_UPDATED_LABEL,
+  REVOCATION_SCHEDULES,
   type CaBrand
 } from '../../shared/incident';
 import { formatHostAndPort, normalizeHostname } from '../../shared/hostname';
 import type { CheckResponse, CheckSuccess } from '../../shared/types';
 
 const TLS_CAS = AFFECTED_CAS.filter((ca) => ca.certificateType === 'TLS');
+const REVOCATION_BRANDS: readonly CaBrand[] = ['JPRS', 'SECOM', 'NII'];
 const REPOSITORY_URL = 'https://github.com/yuuturn/chek-certificate-secom-revoke';
 
 const dateTimeFormatter = new Intl.DateTimeFormat('ja-JP', {
@@ -68,8 +72,15 @@ function brandColor(brand: CaBrand): 'red' | 'blue' | 'teal' {
 
 function reasonText(result: CheckSuccess): string {
   switch (result.reason) {
-    case 'affected-ca-before-cutoff':
-      return `対象の中間CAから、失効対象期間内に発行されています。${INCIDENT_DEADLINE_LABEL}までに再発行・入れ替えを行ってください。`;
+    case 'affected-ca-before-cutoff': {
+      const schedule = result.matchedCa
+        ? REVOCATION_SCHEDULES[result.matchedCa.brand]
+        : REVOCATION_SCHEDULES.SECOM;
+      if (result.matchedCa?.brand === 'JPRS') {
+        return `対象の中間CAから、失効対象期間内に発行されています。JPRSの対象証明書は${schedule.displayLabel}の間に順次失効します。このチェッカーでは発行版や利用状況を判別できないため、${schedule.recommendedByLabel}までの再発行・入れ替えを推奨します。`;
+      }
+      return `対象の中間CAから、失効対象期間内に発行されています。${schedule.recommendedByLabel}までに再発行・入れ替えを行ってください。`;
+    }
     case 'affected-ca-after-cutoff':
       return '対象の中間CAですが、発行日時が対象期間より後です。このインシデントによる失効対象ではありません。';
     case 'issuer-not-affected':
@@ -205,7 +216,12 @@ export default function Checker() {
                 <ExclamationTriangleIcon width={16} height={16} aria-hidden="true" />
               </Callout.Icon>
               <Callout.Text>
-                <Text weight="bold">対象証明書は2026年12月19日（土）に失効予定です。</Text>
+                <Text weight="bold">
+                  対象証明書は{INCIDENT_DEADLINE_LABEL}から順次失効します。
+                </Text>
+                <Text as="p" size="2">
+                  JPRSは一部の証明書の失効日を2026年12月22日（火）・26日（土）に延期しました。SECOMの公開告知とNII UPKIのお知らせは{INCIDENT_DEADLINE_LABEL}のままです。
+                </Text>
               </Callout.Text>
             </Callout.Root>
 
@@ -374,6 +390,14 @@ export default function Checker() {
                               : '—'}
                           </DataList.Value>
                         </DataList.Item>
+                        {affected && result.matchedCa && (
+                          <DataList.Item>
+                            <DataList.Label>失効予定日</DataList.Label>
+                            <DataList.Value>
+                              {REVOCATION_SCHEDULES[result.matchedCa.brand].displayLabel}
+                            </DataList.Value>
+                          </DataList.Item>
+                        )}
                         <DataList.Item>
                           <DataList.Label>有効期限</DataList.Label>
                           <DataList.Value>
@@ -581,6 +605,60 @@ export default function Checker() {
               </details>
             </section>
 
+            <section className="section" aria-labelledby="schedule-heading">
+              <Heading as="h2" size="5" id="schedule-heading" className="section-heading">
+                失効スケジュール
+              </Heading>
+              <Text as="p" className="section-lead">
+                JPRSは2026年12月18日付で失効スケジュールを変更しました。SECOMの公開告知とNII UPKIのお知らせは
+                {INCIDENT_DEADLINE_LABEL}のままです（2026年12月19日時点）。
+              </Text>
+              <Card size="3">
+                <Box className="ca-table-wrap">
+                  <Table.Root variant="surface" size="2">
+                    <Table.Header>
+                      <Table.Row>
+                        <Table.ColumnHeaderCell>ブランド</Table.ColumnHeaderCell>
+                        <Table.ColumnHeaderCell>失効予定日</Table.ColumnHeaderCell>
+                        <Table.ColumnHeaderCell>対象</Table.ColumnHeaderCell>
+                      </Table.Row>
+                    </Table.Header>
+                    <Table.Body>
+                      {REVOCATION_BRANDS.flatMap((brand) =>
+                        REVOCATION_SCHEDULES[brand].entries.map((entry) => (
+                          <Table.Row key={`${brand}-${entry.dateLabel}`}>
+                            <Table.RowHeaderCell>
+                              <Badge color={brandColor(brand)}>{brand}</Badge>
+                            </Table.RowHeaderCell>
+                            <Table.Cell>
+                              <Text size="2" weight="medium">
+                                {entry.dateLabel}
+                              </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                              <Text size="2">{entry.condition}</Text>
+                            </Table.Cell>
+                          </Table.Row>
+                        ))
+                      )}
+                    </Table.Body>
+                  </Table.Root>
+                </Box>
+                <Flex direction="column" gap="2" mt="3">
+                  {REVOCATION_BRANDS.flatMap((brand) =>
+                    REVOCATION_SCHEDULES[brand].notes.map((note) => (
+                      <Callout.Root key={note} color="amber" variant="soft" size="1">
+                        <Callout.Icon>
+                          <InfoCircledIcon width={14} height={14} aria-hidden="true" />
+                        </Callout.Icon>
+                        <Callout.Text>{note}</Callout.Text>
+                      </Callout.Root>
+                    ))
+                  )}
+                </Flex>
+              </Card>
+            </section>
+
             <section className="section" aria-labelledby="cautions-heading">
               <Heading as="h2" size="5" id="cautions-heading" className="section-heading">
                 注意事項
@@ -636,7 +714,8 @@ export default function Checker() {
           <Container size="3" px={{ initial: '4', sm: '5' }}>
             <div className="footer-row">
               <Text as="p" className="footer-meta">
-                データ更新: 2026年12月15日 ・ 失効予定日: {INCIDENT_DEADLINE_LABEL}
+                データ更新: {INCIDENT_UPDATED_LABEL} ・ 失効予定日:{' '}
+                {INCIDENT_DEADLINE_SUMMARY_LABEL}
               </Text>
               <Link
                 href={REPOSITORY_URL}
