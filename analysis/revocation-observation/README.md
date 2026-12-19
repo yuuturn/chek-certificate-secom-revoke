@@ -105,7 +105,7 @@ python3 analysis/revocation-observation/collect.py
 
 ### 3時間ごとの自動実行
 
-`run-and-push.sh` は、スナップショットを取得し、変更があれば現在のブランチにコミットして `origin` へpushする。
+`run-and-push.sh` は、スナップショットを取得し、変更があれば現在のブランチにコミットして `origin` へpushし、PRを代理mergeする。
 
 ```bash
 bash analysis/revocation-observation/run-and-push.sh
@@ -116,7 +116,9 @@ bash analysis/revocation-observation/run-and-push.sh
 - 実行ログは `history/run-and-push.log` に追記する（`*.log` のためgit管理外）。
 - push前に `git pull --rebase` し、pushが競合した場合は最大3回までrebaseして再試行する。
 - push後、`gh pr list` でオープンなPRを確認し、なければ `gh pr create` で `main` 向けのPRを作成する。既存のPRは後続コミットで更新される。
-- PRのタイトルは「中間CAの失効スナップショット観測を追加」、本文は `PR_BODY.md` を使う。
+- PR作成後、`gh pr merge --merge` で代理mergeする。merge状態を確認したうえでブランチを `origin/main` に同期し、次回以降のスナップショットがmain起点になるようにする。
+- PRのタイトルは「中間CAの失効スナップショット更新 `<スナップショットID>`」、本文は `PR_BODY.md` を使う。
+- 新しいスナップショットがなく、`main` より進んだコミットもない回は、PRを作成せず終了する。
 
 ## 代替・補完手段の提案
 
