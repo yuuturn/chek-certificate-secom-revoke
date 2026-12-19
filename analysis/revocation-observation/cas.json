@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "jprs-dv-g4",
+    "cn": "JPRS Domain Validation Authority - G4",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_g4/fullcrl.crl",
+    "ocsp_url": "http://dv.g4.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_g4/JPRS_DVCA_G4_DER.cer"
+  },
+  {
+    "slug": "jprs-ov-g4",
+    "cn": "JPRS Organization Validation Authority - G4",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_g4/fullcrl.crl",
+    "ocsp_url": "http://ov.g4.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_g4/JPRS_OVCA_G4_DER.cer"
+  },
+  {
+    "slug": "jprs-dv-rsa-2024-g1",
+    "cn": "JPRS DV RSA CA 2024 G1",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_rsa2024g1/fullcrl.crl",
+    "ocsp_url": "http://dv.rsa2024g1.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_rsa2024g1/JPRS_DVCA_RSA2024G1_DER.cer"
+  },
+  {
+    "slug": "jprs-ov-rsa-2024-g1",
+    "cn": "JPRS OV RSA CA 2024 G1",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_rsa2024g1/fullcrl.crl",
+    "ocsp_url": "http://ov.rsa2024g1.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_rsa2024g1/JPRS_OVCA_RSA2024G1_DER.cer"
+  },
+  {
+    "slug": "jprs-dv-ecc-2024-g1",
+    "cn": "JPRS DV ECC CA 2024 G1",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_ecc2024g1/fullcrl.crl",
+    "ocsp_url": "http://dv.ecc2024g1.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/dvca_ecc2024g1/JPRSDVCA_ECC2024G1_DER.cer"
+  },
+  {
+    "slug": "jprs-ov-ecc-2024-g1",
+    "cn": "JPRS OV ECC CA 2024 G1",
+    "brand": "JPRS",
+    "cutoff_utc": "2026-11-05T14:00:00Z",
+    "crl_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_ecc2024g1/fullcrl.crl",
+    "ocsp_url": "http://ov.ecc2024g1.ocsp.pubcert.jprs.jp",
+    "issuer_url": "http://repo.pubcert.jprs.jp/sppca/jprs/ovca_ecc2024g1/JPRS_OVCA_ECC2024G1_DER.cer"
+  },
+  {
+    "slug": "secom-sr3",
+    "cn": "SECOM Passport for Web SR 3.0 CA",
+    "brand": "SECOM",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/spcpp/pfw/pfwsr3ca/fullcrl2.crl",
+    "ocsp_url": "http://sr30.ocsp.secomtrust.net",
+    "issuer_url": "http://repo1.secomtrust.net/spcpp/pfw/pfwsr3ca/ca2-der.cer"
+  },
+  {
+    "slug": "secom-ov-rsa-2024",
+    "cn": "SECOM Passport for Web OV RSA CA 2024",
+    "brand": "SECOM",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/spcpp/pfw/pfwsr3ca/ovrsaca2024.crl",
+    "ocsp_url": "http://ovrsaca2024.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo2.secomtrust.net/spcpp/pfw/pfwsr3ca/ovrsaca2024.cer"
+  },
+  {
+    "slug": "secom-ov-ecc-2024",
+    "cn": "SECOM Passport for Web OV ECC CA 2024",
+    "brand": "SECOM",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/spcpp/pfw/pfwsr3ca/oveccca2024.crl",
+    "ocsp_url": "http://oveccca2024.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo2.secomtrust.net/spcpp/pfw/pfwsr3ca/oveccca2024.cer"
+  },
+  {
+    "slug": "nii-g8-rsa",
+    "cn": "NII Open Domain CA - G8 RSA",
+    "brand": "NII",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/sppca/nii/odca4/fullcrlg8rsa.crl",
+    "ocsp_url": "http://niig8rsa.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo1.secomtrust.net/sppca/nii/odca4/nii-odca4g8rsa.cer"
+  },
+  {
+    "slug": "nii-g8-ecc",
+    "cn": "NII Open Domain CA - G8 ECC",
+    "brand": "NII",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/sppca/nii/odca4/fullcrlg8ecc.crl",
+    "ocsp_url": "http://niig8ecc.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo1.secomtrust.net/sppca/nii/odca4/nii-odca4g8ecc.cer"
+  },
+  {
+    "slug": "nii-g7-rsa",
+    "cn": "NII Open Domain CA - G7 RSA",
+    "brand": "NII",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/sppca/nii/odca4/fullcrlg7rsa.crl",
+    "ocsp_url": "http://niig7rsa.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo1.secomtrust.net/sppca/nii/odca4/nii-odca4g7rsa.cer"
+  },
+  {
+    "slug": "nii-g7-ecc",
+    "cn": "NII Open Domain CA - G7 ECC",
+    "brand": "NII",
+    "cutoff_utc": "2026-11-05T10:57:00Z",
+    "crl_url": "https://repo1.secomtrust.net/sppca/nii/odca4/fullcrlg7ecc.crl",
+    "ocsp_url": "http://niig7ecc.ocsp.secom-cert.jp",
+    "issuer_url": "http://repo1.secomtrust.net/sppca/nii/odca4/nii-odca4g7ecc.cer"
+  }
+]
