@@ -1,0 +1,19 @@
+[
+  { "host": "nakamuragijyuku.jp", "ca": "jprs-dv-g4" },
+  { "host": "www.nagama-shika.com", "ca": "jprs-dv-g4" },
+  { "host": "dentpolis.com", "ca": "jprs-dv-g4" },
+  { "host": "www.oa-epic.com", "ca": "jprs-dv-g4" },
+  { "host": "www.sgshop.jp", "ca": "jprs-dv-g4" },
+  { "host": "www.ran-ladies.com", "ca": "jprs-dv-g4" },
+  { "host": "www.nuresenbei.jp", "ca": "jprs-ov-g4" },
+  { "host": "www.hoshinoel.jp", "ca": "jprs-ov-g4" },
+  { "host": "www.jpr-seravi.com", "ca": "jprs-dv-rsa-2024-g1" },
+  { "host": "usrs.jp", "ca": "jprs-dv-rsa-2024-g1" },
+  { "host": "road-faq.mlit.go.jp", "ca": "secom-sr3" },
+  { "host": "www.aioichuo.com", "ca": "secom-ov-rsa-2024" },
+  { "host": "ecs-cdn01.magaseek.com", "ca": "secom-ov-rsa-2024" },
+  { "host": "libcd1.lib.chukyo-u.ac.jp", "ca": "nii-g7-rsa" },
+  { "host": "cerlfile01.kek.jp", "ca": "nii-g7-ecc" },
+  { "host": "autoreg.b.cii.u-fukui.ac.jp", "ca": "nii-g8-rsa" },
+  { "host": "pflow.csis.u-tokyo.ac.jp", "ca": "nii-g8-rsa" }
+]
