@@ -62,6 +62,8 @@ analysis/revocation-observation/
 ├── cas.json                  # 対象中間CAとCRL/OCSP/発行CA証明書URL
 ├── probes.json               # OCSPで追跡するホストと発行CA
 ├── collect.py                # 取得・検証・差分・レポート生成
+├── run-and-push.sh           # 取得・commit・push・PR作成の自動実行
+├── PR_BODY.md                # 自動実行で作成するPRの本文
 ├── probes/<host>/
 │   ├── leaf.der             # TLSで取得したリーフ証明書
 │   ├── issuer.der           # 発行CA証明書
@@ -78,7 +80,7 @@ analysis/revocation-observation/
     └── new-revocations/      # 前回から増えたシリアル（差分がある場合）
 ```
 
-- `snapshots/20261219T111553Z/` が初回、`snapshots/20261219T111610Z/` が2回目。
+- `snapshots/20261219T111553Z/` が初回、`snapshots/20261219T111610Z/` が2回目、`snapshots/20261219T112257Z/` が3回目。以降は定期実行で追加される。
 - `snapshots/<id>/ocsp/` は3回目以降のスナップショットから保存する。初回・2回目の生OCSP応答は `probes/<host>/ocsp.der`（最新のみ）にあり、manifestの`response_sha256`に取得時のハッシュを記録している。
 - `manifest.json` には、CRLの`thisUpdate`/`nextUpdate`、HTTPの`Last-Modified`/`ETag`/`Age`、失効日ごとの件数、CRL署名検証結果、OCSPの`producedAt`/`thisUpdate`/`nextUpdate`、応答者証明書の検証結果を記録している。
 - `history/crl-history.csv` と `history/ocsp-history.csv` は実行ごとに追記される。
@@ -113,6 +115,8 @@ bash analysis/revocation-observation/run-and-push.sh
 - `analysis/ca-revocation-snapshots` ブランチを取得して `origin` と同期してから実行する。
 - 実行ログは `history/run-and-push.log` に追記する（`*.log` のためgit管理外）。
 - push前に `git pull --rebase` し、pushが競合した場合は最大3回までrebaseして再試行する。
+- push後、`gh pr list` でオープンなPRを確認し、なければ `gh pr create` で `main` 向けのPRを作成する。既存のPRは後続コミットで更新される。
+- PRのタイトルは「中間CAの失効スナップショット観測を追加」、本文は `PR_BODY.md` を使う。
 
 ## 代替・補完手段の提案
 
