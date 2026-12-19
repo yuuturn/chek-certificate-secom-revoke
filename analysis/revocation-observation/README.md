@@ -74,10 +74,12 @@ analysis/revocation-observation/
     ├── summary.md            # 集計表
     ├── crls/<slug>.crl.gz    # 取得したCRL（gzip）
     ├── issuers/<slug>.der    # 検証に使った発行CA証明書
+    ├── ocsp/<host>.der       # そのスナップショットのOCSP応答
     └── new-revocations/      # 前回から増えたシリアル（差分がある場合）
 ```
 
 - `snapshots/20261219T111553Z/` が初回、`snapshots/20261219T111610Z/` が2回目。
+- `snapshots/<id>/ocsp/` は3回目以降のスナップショットから保存する。初回・2回目の生OCSP応答は `probes/<host>/ocsp.der`（最新のみ）にあり、manifestの`response_sha256`に取得時のハッシュを記録している。
 - `manifest.json` には、CRLの`thisUpdate`/`nextUpdate`、HTTPの`Last-Modified`/`ETag`/`Age`、失効日ごとの件数、CRL署名検証結果、OCSPの`producedAt`/`thisUpdate`/`nextUpdate`、応答者証明書の検証結果を記録している。
 - `history/crl-history.csv` と `history/ocsp-history.csv` は実行ごとに追記される。
 
@@ -98,6 +100,19 @@ python3 analysis/revocation-observation/collect.py
 - 12/19〜12/26は1〜4時間ごと。12/22と12/26の前後は短めに。
 - 1回のスナップショットは約2.1MB（CRL 13件）。高頻度に実行する場合はリポジトリ容量に注意し、必要なら古いスナップショットを整理する。
 - CRLの`thisUpdate`と`Last-Modified`が更新されているかを見る。JPRSはCloudFront経由で、初回取得時に`Age: 652`（約11分キャッシュ）を観測した。
+
+### 6時間ごとの自動実行
+
+`run-and-push.sh` は、スナップショットを取得し、変更があれば現在のブランチにコミットして `origin` へpushする。
+
+```bash
+bash analysis/revocation-observation/run-and-push.sh
+```
+
+- ロックファイル `.git/revocation-observation.lock` で二重起動を防ぐ。
+- `analysis/ca-revocation-snapshots` ブランチを取得して `origin` と同期してから実行する。
+- 実行ログは `history/run-and-push.log` に追記する（`*.log` のためgit管理外）。
+- push前に `git pull --rebase` し、pushが競合した場合は最大3回までrebaseして再試行する。
 
 ## 代替・補完手段の提案
 

@@ -526,9 +526,12 @@ def collect_probe(
         response.raise_for_status()
         ocsp_bytes = response.content
         ocsp_info["response_sha256"] = sha256_hex(ocsp_bytes)
+        snapshot_ocsp_path = snapshot_dir / "ocsp" / f"{host}.der"
+        snapshot_ocsp_path.write_bytes(ocsp_bytes)
+        # probes/<host>/ocsp.der は最新応答のコピー。スナップショット側は不変。
         ocsp_path = probe_dir / "ocsp.der"
         ocsp_path.write_bytes(ocsp_bytes)
-        ocsp_info["response_file"] = str(ocsp_path.relative_to(ROOT))
+        ocsp_info["response_file"] = str(snapshot_ocsp_path.relative_to(ROOT))
         parsed = ocsp.load_der_ocsp_response(ocsp_bytes)
         ocsp_info["response_status"] = parsed.response_status.name
         if parsed.response_status != ocsp.OCSPResponseStatus.SUCCESSFUL:
@@ -831,6 +834,7 @@ def main() -> int:
     (snapshot_dir / "crls").mkdir(parents=True, exist_ok=False)
     (snapshot_dir / "issuers").mkdir()
     (snapshot_dir / "new-revocations").mkdir()
+    (snapshot_dir / "ocsp").mkdir()
 
     previous = find_previous_snapshot(snapshot_id)
     session = requests.Session()
