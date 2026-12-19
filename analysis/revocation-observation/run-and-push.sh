@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 失効スナップショットを取得し、変更があれば現在のブランチにコミットしてpushする。
-# 6時間ごとの定期実行を想定している。
+# 3時間ごとの定期実行を想定している。
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

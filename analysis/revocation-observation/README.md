@@ -101,7 +101,7 @@ python3 analysis/revocation-observation/collect.py
 - 1回のスナップショットは約2.1MB（CRL 13件）。高頻度に実行する場合はリポジトリ容量に注意し、必要なら古いスナップショットを整理する。
 - CRLの`thisUpdate`と`Last-Modified`が更新されているかを見る。JPRSはCloudFront経由で、初回取得時に`Age: 652`（約11分キャッシュ）を観測した。
 
-### 6時間ごとの自動実行
+### 3時間ごとの自動実行
 
 `run-and-push.sh` は、スナップショットを取得し、変更があれば現在のブランチにコミットして `origin` へpushする。
 
