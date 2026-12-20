@@ -1,45 +1,63 @@
 # 中間CAの失効スナップショット観測（CRL / OCSP）
 
+最終更新: 2026-12-20 16:31 JST
+最新スナップショット: 2026-12-20 14:00:02 JST（`snapshots/20261220T050002Z/`）
+初回スナップショット: 2026-12-19 20:15:53 JST（`snapshots/20261219T111553Z/`）
+
 ## 結論
 
 - **可能**。Bugzilla 2096366 のTLS対象中間CA 13件について、CRLとOCSPを取得し、時刻付きで保存するコレクターを追加した。
-- 初回スナップショットは **2026-12-19 20:15:53 JST**。JPRSのCRLは19:49 JST、SECOM/NIIのCRLは20:04 JST時点の内容。
-- 13件すべてのCRLで署名検証に成功し、17件のプローブ証明書でOCSP応答の署名検証にも成功した。
-- 2026-12-19（JST）に失効が記録された中間CAは **10/13件**。CRL上の当日失効は合計 **87,846件**（本件以外の失効も含む）。
-- プローブ17件は **9件がREVOKED、8件がGOOD**。CRLの掲載状況とOCSPの状態は17件すべてで一致した。
-- JPRSのG4系プローブではREVOKEDとGOODが混在した。12月19日に一律失効したのではなく、12月22日・26日を含む段階的な失効スケジュールと整合する。
-- 20:16:10 JSTに再取得した2回目では、CRLのシリアル差分は0だった。
+- 初回から最新スナップショットまで、**新たに失効が追加されたシリアルは0件**。12月19日の大規模失効は維持されている。
+- 2026-12-19（JST）に失効が記録された中間CAは **10/13件**、合計 **87,846件**（本件以外の失効も含む）。
+- 2026-12-20（JST）の新規失効は **0件**（14:00 JST時点）。CRLから一部のシリアルが削除されたため、失効総数は一部の中間CAで減少した。
+- プローブ17件は **9件がREVOKED、8件がGOOD**で初回から変化なし。CRLの掲載状況とOCSPの状態は17件すべてで一致した。
+- JPRSのG4系プローブではGOODが残っており、12月22日・26日の段階的失効待ちの状態。
+- 最新スナップショットのCRLの`thisUpdate`は **2026-12-20 13:34〜13:49 JST**。
 
-詳細は初回スナップショットの [summary.md](snapshots/20261219T111553Z/summary.md) を参照。
+詳細は最新の [summary.md](snapshots/20261220T050002Z/summary.md) と初回の [summary.md](snapshots/20261219T111553Z/summary.md) を参照。
 
-## CRL集計（初回スナップショット）
+## CRL集計（最新スナップショット: 2026-12-20 14:00:02 JST）
 
-CRLは中間CAが発行する全失効証明書を含む。下の「失効総数」には本件インシデント以外の失効も含まれる。
+CRLは中間CAが発行する全失効証明書を含む。下の「最新失効総数」には本件インシデント以外の失効も含まれる。
 
-| ブランド | 中間CA | 失効総数 | 11/5以降 | 12/19失効 | 12/19の失効時刻(JST) | CRL thisUpdate(JST) |
-| --- | --- | ---: | ---: | ---: | --- | --- |
-| JPRS | JPRS Domain Validation Authority - G4 | 7,772 | 7,354 | 6,663 | 13:30:27–13:54:29 | 2026-12-19 19:49:04 |
-| JPRS | JPRS Organization Validation Authority - G4 | 639 | 615 | 599 | 15:08:18–15:10:02 | 2026-12-19 19:49:03 |
-| JPRS | JPRS DV RSA CA 2024 G1 | 54,841 | 54,458 | 52,297 | 01:08:30–18:06:05 | 2026-12-19 19:49:07 |
-| JPRS | JPRS OV RSA CA 2024 G1 | 2,096 | 2,087 | 1,978 | 15:10:03–15:16:56 | 2026-12-19 19:49:05 |
-| JPRS | JPRS DV ECC CA 2024 G1 | 0 | 0 | 0 | — | 2026-12-19 19:49:09 |
-| JPRS | JPRS OV ECC CA 2024 G1 | 0 | 0 | 0 | — | 2026-12-19 19:49:05 |
-| SECOM | SECOM Passport for Web SR 3.0 CA | 2,716 | 2,651 | 2,648 | 09:46:11–10:17:06 | 2026-12-19 20:04:02 |
-| SECOM | SECOM Passport for Web OV RSA CA 2024 | 5,131 | 5,056 | 5,004 | 10:43:11–12:00:07 | 2026-12-19 20:04:09 |
-| SECOM | SECOM Passport for Web OV ECC CA 2024 | 10 | 8 | 0 | — | 2026-12-19 20:04:10 |
-| NII | NII Open Domain CA - G8 RSA | 18,718 | 18,270 | 17,224 | 08:46:06–14:11:22 | 2026-12-19 20:04:11 |
-| NII | NII Open Domain CA - G8 ECC | 310 | 300 | 280 | 10:00:15–10:03:40 | 2026-12-19 20:04:12 |
-| NII | NII Open Domain CA - G7 RSA | 1,230 | 1,171 | 1,032 | 09:51:59–10:04:17 | 2026-12-19 20:04:02 |
-| NII | NII Open Domain CA - G7 ECC | 154 | 133 | 121 | 09:56:05–10:01:51 | 2026-12-19 20:04:03 |
+| ブランド | 中間CA | 最新失効総数 | 11/5以降 | 12/19失効 | 12/20失効 | CRL thisUpdate(JST) |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| JPRS | JPRS Domain Validation Authority - G4 | 7,772 | 7,354 | 6,663 | 0 | 2026-12-20 13:49:03 |
+| JPRS | JPRS Organization Validation Authority - G4 | 639 | 615 | 599 | 0 | 2026-12-20 13:34:02 |
+| JPRS | JPRS DV RSA CA 2024 G1 | 54,829 | 54,458 | 52,297 | 0 | 2026-12-20 13:34:06 |
+| JPRS | JPRS OV RSA CA 2024 G1 | 2,096 | 2,087 | 1,978 | 0 | 2026-12-20 13:34:04 |
+| JPRS | JPRS DV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 2026-12-20 13:34:08 |
+| JPRS | JPRS OV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 2026-12-20 13:34:05 |
+| SECOM | SECOM Passport for Web SR 3.0 CA | 2,715 | 2,651 | 2,648 | 0 | 2026-12-20 13:49:02 |
+| SECOM | SECOM Passport for Web OV RSA CA 2024 | 5,126 | 5,053 | 5,004 | 0 | 2026-12-20 13:49:09 |
+| SECOM | SECOM Passport for Web OV ECC CA 2024 | 10 | 8 | 0 | 0 | 2026-12-20 13:49:10 |
+| NII | NII Open Domain CA - G8 RSA | 18,708 | 18,260 | 17,224 | 0 | 2026-12-20 13:49:11 |
+| NII | NII Open Domain CA - G8 ECC | 310 | 300 | 280 | 0 | 2026-12-20 13:49:12 |
+| NII | NII Open Domain CA - G7 RSA | 1,230 | 1,171 | 1,032 | 0 | 2026-12-20 13:49:01 |
+| NII | NII Open Domain CA - G7 ECC | 154 | 133 | 121 | 0 | 2026-12-20 13:49:02 |
 
-- 「12/19失効」は、CRLに記録された失効時刻をJSTに換算して数えたもの。CRLの`thisUpdate`とは別。
+- 「12/19失効」は最新CRLに残っている12/19の失効件数。「12/20失効」は0件。
+- 失効総数は初回から一部で減少した。新規失効ではなく、CRLからのシリアル削除による。JPRS DV RSA 2024は-12、SECOM SR3は-1、SECOM OV RSAは-5、NII G8 RSAは-10。
 - JPRSのDV RSA 2024は、2026-11-05以降の失効が54,458件と大きい。12/19だけで52,297件。
 - JPRS ECC 2件、SECOM OV ECC 1件は12/19の新規失効が0件。SECOM OV ECCはCRL全体でも10件（11/5以降8件）。
 - 失効総数・11/5以降の件数は本件以外の失効を含むため、**affected証明書だけの件数ではない**。
 
+### 初回からの変化（2026-12-19 20:15:53 JST → 2026-12-20 14:00:02 JST）
+
+| 中間CA | 失効総数（初回→最新） | 差分 | 11/5以降（初回→最新） | 新規失効 |
+| --- | --- | ---: | --- | ---: |
+| JPRS DV RSA CA 2024 G1 | 54,841 → 54,829 | -12 | 54,458 → 54,458 | 0 |
+| SECOM Passport for Web SR 3.0 CA | 2,716 → 2,715 | -1 | 2,651 → 2,651 | 0 |
+| SECOM Passport for Web OV RSA CA 2024 | 5,131 → 5,126 | -5 | 5,056 → 5,053 | 0 |
+| NII Open Domain CA - G8 RSA | 18,718 → 18,708 | -10 | 18,270 → 18,260 | 0 |
+| その他9件 | 変更なし | 0 | 変更なし | 0 |
+
+- 初回を除く10スナップショットすべてで、前回から追加された失効シリアルは0件。
+- 削除は12/20 02:00 JST以降のスナップショットで観測された。
+
 ## プローブ証明書（OCSP）
 
-| 発行CA | プローブ数 | OCSP結果 |
+| 発行CA | プローブ数 | OCSP結果（2026-12-20 14:00 JST時点） |
 | --- | ---: | --- |
 | JPRS Domain Validation Authority - G4 | 6 | GOOD 5、REVOKED 1（`www.sgshop.jp`） |
 | JPRS Organization Validation Authority - G4 | 2 | GOOD 2 |
@@ -50,9 +68,10 @@ CRLは中間CAが発行する全失効証明書を含む。下の「失効総数
 | NII Open Domain CA - G7 ECC | 1 | REVOKED 1 |
 | NII Open Domain CA - G8 RSA | 2 | REVOKED 2 |
 
-- プローブは「現在も旧証明書を提示しているホスト」を選び、TLSで取得したリーフ証明書と発行CA証明書を保存したもの。以後はホストが証明書を更新しても、保存済みのシリアルの失効状態を追跡できる。
+- プローブは初回取得時に旧証明書を提示していたホストを選び、TLSで取得したリーフ証明書と発行CA証明書を保存したもの。以後はホストが証明書を更新しても、保存済みのシリアルの失効状態を追跡できる。
+- プローブ17件の状態は初回から変わっていない。JPRSのGOODプローブは12/22・26の失効予定を追跡する。
 - プローブのないCAは、旧証明書を提示するホストを確認できなかったため、CRL集計のみ。対象は JPRS OV RSA CA 2024 G1、JPRS DV ECC CA 2024 G1、JPRS OV ECC CA 2024 G1、SECOM Passport for Web OV ECC CA 2024、NII Open Domain CA - G8 ECC。
-- 全17件のプローブと完全なOCSP結果は [summary.md](snapshots/20261219T111553Z/summary.md) を参照。
+- 全17件のプローブと完全なOCSP結果は [最新スナップショットのsummary.md](snapshots/20261220T050002Z/summary.md) を参照。
 
 ## 出力ファイル
 
@@ -62,7 +81,7 @@ analysis/revocation-observation/
 ├── cas.json                  # 対象中間CAとCRL/OCSP/発行CA証明書URL
 ├── probes.json               # OCSPで追跡するホストと発行CA
 ├── collect.py                # 取得・検証・差分・レポート生成
-├── run-and-push.sh           # 取得・commit・push・PR作成の自動実行
+├── run-and-push.sh           # 取得・commit・push・PR作成・代理mergeの自動実行
 ├── PR_BODY.md                # 自動実行で作成するPRの本文
 ├── probes/<host>/
 │   ├── leaf.der             # TLSで取得したリーフ証明書
@@ -80,7 +99,8 @@ analysis/revocation-observation/
     └── new-revocations/      # 前回から増えたシリアル（差分がある場合）
 ```
 
-- `snapshots/20261219T111553Z/` が初回、`snapshots/20261219T111610Z/` が2回目、`snapshots/20261219T112257Z/` が3回目。以降は定期実行で追加される。
+- 現在 **11スナップショット**（2026-12-19 20:15:53 JST〜2026-12-20 14:00:02 JST）。初回は `snapshots/20261219T111553Z/`、最新は `snapshots/20261220T050002Z/`。
+- 定期実行により3時間ごとにスナップショットとPRが作成・代理mergeされている。
 - `snapshots/<id>/ocsp/` は3回目以降のスナップショットから保存する。初回・2回目の生OCSP応答は `probes/<host>/ocsp.der`（最新のみ）にあり、manifestの`response_sha256`に取得時のハッシュを記録している。
 - `manifest.json` には、CRLの`thisUpdate`/`nextUpdate`、HTTPの`Last-Modified`/`ETag`/`Age`、失効日ごとの件数、CRL署名検証結果、OCSPの`producedAt`/`thisUpdate`/`nextUpdate`、応答者証明書の検証結果を記録している。
 - `history/crl-history.csv` と `history/ocsp-history.csv` は実行ごとに追記される。
@@ -140,5 +160,5 @@ bash analysis/revocation-observation/run-and-push.sh
 - **CRLの失効時刻とCRLの更新時刻は別。** 12/19に失効した証明書がCRLに載るのは、そのCRLが再発行された後。正確な「いつから失効したか」はOCSP/CRLを高頻度にポーリングし、状態が変わった最初の観測時刻を記録する必要がある。
 - **`good`は将来も有効という意味ではない。** JPRSは12/19に一部のみ失効させ、12/22・26に残りを失効させる予定。今回のGOODプローブも今後REVOKEDになる可能性がある。
 - **分析データにはシリアル番号がない。** そのため、CRLの件数をaffected証明書だけに絞ることはできない。全affectedの失効率を出すには、証明書のシリアル一覧を別途取得してCRLと突合する必要がある。
-- **CRLからシリアルが消えることもある。** 期限切れ証明書の削除などにより前回から減る場合があるため、差分は追加・削除の両方を記録している。
+- **CRLからシリアルが消えることもある。** 期限切れ証明書の削除などにより前回から減る場合があるため、差分は追加・削除の両方を記録している。今回の減少も新規失効ではなく削除によるもの。
 - **S/MIME用の中間CA 2件は対象外。** このコレクターはTLS対象の13件を扱う。
