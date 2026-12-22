@@ -1,77 +1,77 @@
 # 中間CAの失効スナップショット観測（CRL / OCSP）
 
-最終更新: 2026-12-20 16:31 JST
-最新スナップショット: 2026-12-20 14:00:02 JST（`snapshots/20261220T050002Z/`）
+最終更新: 2026-12-22 14:16 JST
+最新スナップショット: 2026-12-22 14:00:04 JST（`snapshots/20261222T050004Z/`）
 初回スナップショット: 2026-12-19 20:15:53 JST（`snapshots/20261219T111553Z/`）
 
 ## 結論
 
 - **可能**。Bugzilla 2096366 のTLS対象中間CA 13件について、CRLとOCSPを取得し、時刻付きで保存するコレクターを追加した。
-- 初回から最新スナップショットまで、**新たに失効が追加されたシリアルは0件**。12月19日の大規模失効は維持されている。
-- 2026-12-19（JST）に失効が記録された中間CAは **10/13件**、合計 **87,846件**（本件以外の失効も含む）。
-- 2026-12-20（JST）の新規失効は **0件**（14:00 JST時点）。CRLから一部のシリアルが削除されたため、失効総数は一部の中間CAで減少した。
-- プローブ17件は **9件がREVOKED、8件がGOOD**で初回から変化なし。CRLの掲載状況とOCSPの状態は17件すべてで一致した。
-- JPRSのG4系プローブではGOODが残っており、12月22日・26日の段階的失効待ちの状態。
-- 最新スナップショットのCRLの`thisUpdate`は **2026-12-20 13:34〜13:49 JST**。
+- **2026-12-22（JST）にJPRS 4 CAで大規模な追加失効を確認**。12/22の新規失効は **10,869件**。内訳は JPRS DV G4 10,042、JPRS OV G4 88、JPRS DV RSA 2024 709、JPRS OV RSA 2024 27、SECOM OV RSA 2024 2、NII G8 RSA 1。
+- 12/22のJPRS 4 CAの新規失効は合計 **10,866件**。12/19の段階的失効に続き、12/22の予定分が実行されたことを確認した。
+- 最新スナップショットの失効総数は **104,299件**（11/5以降102,811件）。本件以外の失効も含む。
+- 初回以降の新規失効は **10,894件**（12/20 1件、12/21 24件、12/22 10,869件）。一方でCRLからの削除もあり、最新の12/19分は87,710件（初回時87,846件から136件減）。
+- プローブ17件は **16件がREVOKED、1件がGOOD**。JPRS G4/OV G4のプローブはすべて12/19または12/22に失効した。GOODは `road-faq.mlit.go.jp`（SECOM SR3）のみ。
+- 最新CRLの`thisUpdate`は **2026-12-22 13:34〜13:49 JST**。12/26のJPRS失効予定分はまだ残っている。
 
-詳細は最新の [summary.md](snapshots/20261220T050002Z/summary.md) と初回の [summary.md](snapshots/20261219T111553Z/summary.md) を参照。
+詳細は最新の [summary.md](snapshots/20261222T050004Z/summary.md) と初回の [summary.md](snapshots/20261219T111553Z/summary.md) を参照。
 
-## CRL集計（最新スナップショット: 2026-12-20 14:00:02 JST）
+## CRL集計（最新スナップショット: 2026-12-22 14:00:04 JST）
 
-CRLは中間CAが発行する全失効証明書を含む。下の「最新失効総数」には本件インシデント以外の失効も含まれる。
+CRLは中間CAが発行する全失効証明書を含む。下の「最新失効総数」には本件インシデント以外の失効も含まれる。日付列は最新CRLに残っている失効時刻（JST）の日別件数。
 
-| ブランド | 中間CA | 最新失効総数 | 11/5以降 | 12/19失効 | 12/20失効 | CRL thisUpdate(JST) |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| JPRS | JPRS Domain Validation Authority - G4 | 7,772 | 7,354 | 6,663 | 0 | 2026-12-20 13:49:03 |
-| JPRS | JPRS Organization Validation Authority - G4 | 639 | 615 | 599 | 0 | 2026-12-20 13:34:02 |
-| JPRS | JPRS DV RSA CA 2024 G1 | 54,829 | 54,458 | 52,297 | 0 | 2026-12-20 13:34:06 |
-| JPRS | JPRS OV RSA CA 2024 G1 | 2,096 | 2,087 | 1,978 | 0 | 2026-12-20 13:34:04 |
-| JPRS | JPRS DV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 2026-12-20 13:34:08 |
-| JPRS | JPRS OV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 2026-12-20 13:34:05 |
-| SECOM | SECOM Passport for Web SR 3.0 CA | 2,715 | 2,651 | 2,648 | 0 | 2026-12-20 13:49:02 |
-| SECOM | SECOM Passport for Web OV RSA CA 2024 | 5,126 | 5,053 | 5,004 | 0 | 2026-12-20 13:49:09 |
-| SECOM | SECOM Passport for Web OV ECC CA 2024 | 10 | 8 | 0 | 0 | 2026-12-20 13:49:10 |
-| NII | NII Open Domain CA - G8 RSA | 18,708 | 18,260 | 17,224 | 0 | 2026-12-20 13:49:11 |
-| NII | NII Open Domain CA - G8 ECC | 310 | 300 | 280 | 0 | 2026-12-20 13:49:12 |
-| NII | NII Open Domain CA - G7 RSA | 1,230 | 1,171 | 1,032 | 0 | 2026-12-20 13:49:01 |
-| NII | NII Open Domain CA - G7 ECC | 154 | 133 | 121 | 0 | 2026-12-20 13:49:02 |
+| ブランド | 中間CA | 最新失効総数 | 11/5以降 | 12/19 | 12/20 | 12/21 | 12/22 | CRL thisUpdate(JST) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| JPRS | JPRS Domain Validation Authority - G4 | 17,815 | 17,397 | 6,663 | 0 | 1 | 10,042 | 2026-12-22 13:49:04 |
+| JPRS | JPRS Organization Validation Authority - G4 | 727 | 703 | 599 | 0 | 0 | 88 | 2026-12-22 13:49:03 |
+| JPRS | JPRS DV RSA CA 2024 G1 | 55,537 | 55,169 | 52,297 | 0 | 5 | 709 | 2026-12-22 13:49:07 |
+| JPRS | JPRS OV RSA CA 2024 G1 | 2,125 | 2,116 | 1,978 | 1 | 1 | 27 | 2026-12-22 13:49:05 |
+| JPRS | JPRS DV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 0 | 0 | 2026-12-22 13:34:09 |
+| JPRS | JPRS OV ECC CA 2024 G1 | 0 | 0 | 0 | 0 | 0 | 0 | 2026-12-22 13:34:05 |
+| SECOM | SECOM Passport for Web SR 3.0 CA | 2,693 | 2,631 | 2,628 | 0 | 0 | 0 | 2026-12-22 13:49:02 |
+| SECOM | SECOM Passport for Web OV RSA CA 2024 | 5,099 | 5,028 | 4,975 | 0 | 2 | 2 | 2026-12-22 13:49:09 |
+| SECOM | SECOM Passport for Web OV ECC CA 2024 | 10 | 10 | 0 | 0 | 2 | 0 | 2026-12-22 13:49:10 |
+| NII | NII Open Domain CA - G8 RSA | 18,599 | 18,152 | 17,137 | 0 | 9 | 1 | 2026-12-22 13:49:11 |
+| NII | NII Open Domain CA - G8 ECC | 310 | 300 | 280 | 0 | 0 | 0 | 2026-12-22 13:49:12 |
+| NII | NII Open Domain CA - G7 RSA | 1,230 | 1,172 | 1,032 | 0 | 4 | 0 | 2026-12-22 13:49:02 |
+| NII | NII Open Domain CA - G7 ECC | 154 | 133 | 121 | 0 | 0 | 0 | 2026-12-22 13:49:03 |
 
-- 「12/19失効」は最新CRLに残っている12/19の失効件数。「12/20失効」は0件。
-- 失効総数は初回から一部で減少した。新規失効ではなく、CRLからのシリアル削除による。JPRS DV RSA 2024は-12、SECOM SR3は-1、SECOM OV RSAは-5、NII G8 RSAは-10。
-- JPRSのDV RSA 2024は、2026-11-05以降の失効が54,458件と大きい。12/19だけで52,297件。
-- JPRS ECC 2件、SECOM OV ECC 1件は12/19の新規失効が0件。SECOM OV ECCはCRL全体でも10件（11/5以降8件）。
+- 最新の失効総数は初回から増減している。初回比は JPRS DV G4 +10,043、JPRS OV G4 +88、JPRS DV RSA 2024 +696、JPRS OV RSA 2024 +29、SECOM SR3 -23、SECOM OV RSA 2024 -32、NII G8 RSA -119。その他は総数0または小さい。
+- 最新CRLに残っている12/19分は87,710件。初回時点の87,846件から136件がCRLから削除された。
+- JPRS ECC 2件、SECOM OV ECC 1件、NII G8 ECC 1件、NII G7 ECC 1件は12/22の新規失効が0件。
 - 失効総数・11/5以降の件数は本件以外の失効を含むため、**affected証明書だけの件数ではない**。
 
-### 初回からの変化（2026-12-19 20:15:53 JST → 2026-12-20 14:00:02 JST）
+### 日別の新規失効（初回スナップショット以降に観測）
 
-| 中間CA | 失効総数（初回→最新） | 差分 | 11/5以降（初回→最新） | 新規失効 |
-| --- | --- | ---: | --- | ---: |
-| JPRS DV RSA CA 2024 G1 | 54,841 → 54,829 | -12 | 54,458 → 54,458 | 0 |
-| SECOM Passport for Web SR 3.0 CA | 2,716 → 2,715 | -1 | 2,651 → 2,651 | 0 |
-| SECOM Passport for Web OV RSA CA 2024 | 5,131 → 5,126 | -5 | 5,056 → 5,053 | 0 |
-| NII Open Domain CA - G8 RSA | 18,718 → 18,708 | -10 | 18,270 → 18,260 | 0 |
-| その他9件 | 変更なし | 0 | 変更なし | 0 |
+| 日付(JST) | 新規失効 | 主な内訳 |
+| --- | ---: | --- |
+| 12/19 | 87,846 | JPRS 61,537、SECOM 7,652、NII 18,657 |
+| 12/20 | 1 | JPRS OV RSA 2024 1 |
+| 12/21 | 24 | JPRS DV G4 1、JPRS DV RSA 2024 5、JPRS OV RSA 2024 1、SECOM OV RSA 2024 2、SECOM OV ECC 2024 2、NII G8 RSA 9、NII G7 RSA 4 |
+| 12/22 | 10,869 | JPRS DV G4 10,042、JPRS OV G4 88、JPRS DV RSA 2024 709、JPRS OV RSA 2024 27、SECOM OV RSA 2024 2、NII G8 RSA 1 |
 
-- 初回を除く10スナップショットすべてで、前回から追加された失効シリアルは0件。
-- 削除は12/20 02:00 JST以降のスナップショットで観測された。
+- 12/19の件数は初回スナップショットで確認した新規失効。最新CRLでは削除分を除き87,710件。
+- 12/22のJPRS 4 CAの失効時刻は、JPRS DV G4 08:54〜09:30 JST、JPRS OV G4 09:33 JST、JPRS DV RSA 2024 09:30〜13:10 JST、JPRS OV RSA 2024 09:33〜11:09 JST。
+- 12/22の新規失効は11:00 JST時点のスナップショットで10,856件、14:00 JST時点で追加13件を確認した。
 
 ## プローブ証明書（OCSP）
 
-| 発行CA | プローブ数 | OCSP結果（2026-12-20 14:00 JST時点） |
+| 発行CA | プローブ数 | OCSP結果（2026-12-22 14:00 JST時点） |
 | --- | ---: | --- |
-| JPRS Domain Validation Authority - G4 | 6 | GOOD 5、REVOKED 1（`www.sgshop.jp`） |
-| JPRS Organization Validation Authority - G4 | 2 | GOOD 2 |
-| JPRS DV RSA CA 2024 G1 | 2 | REVOKED 2 |
-| SECOM Passport for Web SR 3.0 CA | 1 | GOOD 1 |
-| SECOM Passport for Web OV RSA CA 2024 | 2 | REVOKED 2 |
-| NII Open Domain CA - G7 RSA | 1 | REVOKED 1 |
-| NII Open Domain CA - G7 ECC | 1 | REVOKED 1 |
-| NII Open Domain CA - G8 RSA | 2 | REVOKED 2 |
+| JPRS Domain Validation Authority - G4 | 6 | REVOKED 6（12/19 1、12/22 5） |
+| JPRS Organization Validation Authority - G4 | 2 | REVOKED 2（12/22） |
+| JPRS DV RSA CA 2024 G1 | 2 | REVOKED 2（12/19） |
+| SECOM Passport for Web SR 3.0 CA | 1 | GOOD 1（`road-faq.mlit.go.jp`） |
+| SECOM Passport for Web OV RSA CA 2024 | 2 | REVOKED 2（12/19） |
+| NII Open Domain CA - G7 RSA | 1 | REVOKED 1（12/19） |
+| NII Open Domain CA - G7 ECC | 1 | REVOKED 1（12/19） |
+| NII Open Domain CA - G8 RSA | 2 | REVOKED 2（12/19） |
 
+- JPRS G4/OV G4の8プローブは、`www.sgshop.jp`（12/19）を除き12/22 09:14〜09:33 JSTにREVOKEDとなった。12/22のJPRS失効予定と整合する。
+- 12/22 14:00 JST時点でGOODのままなのは `road-faq.mlit.go.jp`（SECOM SR3）の1件のみ。12/26の猶予対象等の可能性があるため、引き続き追跡する。
 - プローブは初回取得時に旧証明書を提示していたホストを選び、TLSで取得したリーフ証明書と発行CA証明書を保存したもの。以後はホストが証明書を更新しても、保存済みのシリアルの失効状態を追跡できる。
-- プローブ17件の状態は初回から変わっていない。JPRSのGOODプローブは12/22・26の失効予定を追跡する。
 - プローブのないCAは、旧証明書を提示するホストを確認できなかったため、CRL集計のみ。対象は JPRS OV RSA CA 2024 G1、JPRS DV ECC CA 2024 G1、JPRS OV ECC CA 2024 G1、SECOM Passport for Web OV ECC CA 2024、NII Open Domain CA - G8 ECC。
-- 全17件のプローブと完全なOCSP結果は [最新スナップショットのsummary.md](snapshots/20261220T050002Z/summary.md) を参照。
+- 全17件のプローブと完全なOCSP結果は [最新スナップショットのsummary.md](snapshots/20261222T050004Z/summary.md) を参照。
 
 ## 出力ファイル
 
@@ -99,7 +99,7 @@ analysis/revocation-observation/
     └── new-revocations/      # 前回から増えたシリアル（差分がある場合）
 ```
 
-- 現在 **11スナップショット**（2026-12-19 20:15:53 JST〜2026-12-20 14:00:02 JST）。初回は `snapshots/20261219T111553Z/`、最新は `snapshots/20261220T050002Z/`。
+- 現在 **27スナップショット**（2026-12-19 20:15:53 JST〜2026-12-22 14:00:04 JST）。初回は `snapshots/20261219T111553Z/`、最新は `snapshots/20261222T050004Z/`。
 - 定期実行により3時間ごとにスナップショットとPRが作成・代理mergeされている。
 - `snapshots/<id>/ocsp/` は3回目以降のスナップショットから保存する。初回・2回目の生OCSP応答は `probes/<host>/ocsp.der`（最新のみ）にあり、manifestの`response_sha256`に取得時のハッシュを記録している。
 - `manifest.json` には、CRLの`thisUpdate`/`nextUpdate`、HTTPの`Last-Modified`/`ETag`/`Age`、失効日ごとの件数、CRL署名検証結果、OCSPの`producedAt`/`thisUpdate`/`nextUpdate`、応答者証明書の検証結果を記録している。
@@ -150,15 +150,15 @@ bash analysis/revocation-observation/run-and-push.sh
 | Certificate Transparency（CTログ、crt.sh） | 再発行・入れ替えの検出、新しいシリアル | 失効状態はわからない。crt.shはデータ遅延が大きい | 提案。CRLと突合して「再発行済みだが旧証明書が未失効」を測れる |
 | ARI（ACME Renewal Information） | ACME証明書の更新推奨時期 | 失効状態ではない | 提案。JPRSのACME証明書の更新進捗の補助 |
 | ルートCAのCRL/OCSP | 中間CA自身の失効 | 今回のリーフ失効とは別レイヤー | 提案。中間CAの失効を別途確認する場合 |
-| CA告知・Bugzilla・CCADB | 失効スケジュールや例外の変更 | 証明書単位の状態ではない | 併用。12/22・26の予定確認に必要 |
+| CA告知・Bugzilla・CCADB | 失効スケジュールや例外の変更 | 証明書単位の状態ではない | 併用。12/26の予定確認に必要 |
 | 定期的なTLSスキャン | 実際に提示されている証明書、入れ替え状況 | 失効の全集計はできない | 補助（今回のプローブ取得で実施） |
 
 ### 特記事項
 
 - **失効件数の全体像はCRLが適している。** OCSPはシリアル指定の問い合わせなので、全件を数えるには全シリアル分の問い合わせが必要になる。
 - **JPRSのCRLはCloudFront経由。** 取得したCRLが古い場合があるため、`thisUpdate`と`Age`を必ず記録する。今回のスクリプトは記録済み。
-- **CRLの失効時刻とCRLの更新時刻は別。** 12/19に失効した証明書がCRLに載るのは、そのCRLが再発行された後。正確な「いつから失効したか」はOCSP/CRLを高頻度にポーリングし、状態が変わった最初の観測時刻を記録する必要がある。
-- **`good`は将来も有効という意味ではない。** JPRSは12/19に一部のみ失効させ、12/22・26に残りを失効させる予定。今回のGOODプローブも今後REVOKEDになる可能性がある。
+- **CRLの失効時刻とCRLの更新時刻は別。** 12/22に失効した証明書がCRLに載るのは、そのCRLが再発行された後。正確な「いつから失効したか」はOCSP/CRLを高頻度にポーリングし、状態が変わった最初の観測時刻を記録する必要がある。
+- **`good`は将来も有効という意味ではない。** JPRSは12/19と12/22に段階的に失効を実施し、12/26に残りを失効させる予定。12/22時点でGOODのプローブはSECOM SR3の1件のみだが、これも今後REVOKEDになる可能性がある。
 - **分析データにはシリアル番号がない。** そのため、CRLの件数をaffected証明書だけに絞ることはできない。全affectedの失効率を出すには、証明書のシリアル一覧を別途取得してCRLと突合する必要がある。
-- **CRLからシリアルが消えることもある。** 期限切れ証明書の削除などにより前回から減る場合があるため、差分は追加・削除の両方を記録している。今回の減少も新規失効ではなく削除によるもの。
+- **CRLからシリアルが消えることもある。** 期限切れ証明書の削除などにより前回から減る場合があるため、差分は追加・削除の両方を記録している。最新CRLでは12/19分が87,846件から87,710件に減っている。
 - **S/MIME用の中間CA 2件は対象外。** このコレクターはTLS対象の13件を扱う。
