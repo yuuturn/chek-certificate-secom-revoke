@@ -4,12 +4,18 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const {
   title = 'SECOM サーバー証明書 再発行チェッカー',
-  description = 'SECOMのシリアル番号生成不備（Bugzilla 2096366）で失効対象となるサーバー証明書かを、実際のTLS接続で確認するチェッカーです。'
+  description = 'SECOMのシリアル番号生成不備（Bugzilla 2096366）で失効対象となるサーバー証明書かを、実際のTLS接続で確認するチェッカーです。',
+  ogImage = '/og/checker.png',
+  ogImageAlt = 'SECOM証明書の失効チェック。TLS接続で再発行対象かを確認する非公式チェッカー。'
 } = Astro.props;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -21,9 +27,22 @@ const {
     <meta name="theme-color" content="#0f766e" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="SECOM証明書再発行チェッカー（非公式）" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>

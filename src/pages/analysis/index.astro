@@ -6,8 +6,10 @@ export const prerender = true;
 ---
 
 <Layout
-  title="SECOM証明書一括失効 事後分析レポート（セコムパスポート・JPRS・NII UPKI）"
-  description="SECOMのシリアル番号生成不備（Bugzilla 2096366 / 2104473）における13中間CA×分野別の影響構造、CRL/OCSP 56回観測による失効推移、1,572件の事後TLS調査による更新・他社CA移行傾向をまとめた非公式分析レポートです。"
+  title="SECOM証明書一括失効の事後分析｜影響・推移・更新傾向"
+  description="SECOM証明書インシデントを、13中間CAの影響構造、56回のCRL観測、1,572件のTLS調査から分析した非公式レポートです。"
+  ogImage="/og/analysis.png"
+  ogImageAlt="SECOM証明書一括失効の事後分析。13中間CA、56回のCRL観測、1,572件のTLS調査をまとめた非公式レポート。"
 >
   <RetrospectiveReport client:load />
 </Layout>
