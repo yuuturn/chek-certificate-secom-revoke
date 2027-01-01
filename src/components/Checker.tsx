@@ -171,13 +171,16 @@ export default function Checker() {
         <header className="site-header">
           <Container size="3" px={{ initial: '4', sm: '5' }}>
             <Flex align="center" justify="between" gap="4" className="header-inner">
-              <Flex align="center" gap="2">
+              <Flex align="center" gap="2" className="brand-group">
                 <span className="brand-mark" aria-hidden="true">
                   <LockClosedIcon width={18} height={18} />
                 </span>
-                <Box>
+                <Box className="brand-text">
                   <Text as="p" className="brand-name">
-                    SECOM(セコムパスポート・JPRS・NII UPKI)証明書チェッカー
+                    <span className="brand-name-full">
+                      SECOM(セコムパスポート・JPRS・NII UPKI)証明書チェッカー
+                    </span>
+                    <span className="brand-name-short">SECOM証明書チェッカー</span>
                   </Text>
                   <Text as="p" size="1" color="gray" className="brand-sub">
                     非公式・公開情報ベース
@@ -185,10 +188,6 @@ export default function Checker() {
                 </Box>
               </Flex>
               <div className="header-nav">
-                <Link href="/analysis/" size="2" weight="bold" className="header-link">
-                  <BarChartIcon width={14} height={14} aria-hidden="true" />
-                  事後分析レポート
-                </Link>
                 <Link
                   href={REPOSITORY_URL}
                   target="_blank"
