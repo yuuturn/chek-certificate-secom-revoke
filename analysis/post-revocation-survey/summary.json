@@ -1,0 +1,2736 @@
+{
+  "generatedAt": "2027-01-02",
+  "overview": {
+    "cumulativeAffectedAllTime": 1010205,
+    "cumulativeTlsFinal": 1005673,
+    "cumulativeUnissuedPrecerts": 3,
+    "cumulativeSmime": 4276,
+    "cumulativeOcspResponders": 253,
+    "remediationValidTls": 152920,
+    "remediationValidSmime": 2341,
+    "finalTlsRevoked": 102062,
+    "finalTlsExpired": 50858,
+    "finalTlsUnrevoked": 0,
+    "finalCompletedAtJst": "2026-12-26 13:14:17 JST",
+    "ctMatchedFinalCerts": 57101,
+    "ctMatchedUniqueCns": 55747,
+    "ctUnmatchedHashes": 95816,
+    "ctUnpairedPrecerts": 26716,
+    "crlSnapshotCount": 56,
+    "crlObservedStartJst": "2026-12-19 20:15 JST",
+    "crlObservedEndJst": "2026-12-29 02:00 JST",
+    "crlLatestTotal": 103997,
+    "crlCumAdded": 15145,
+    "crlCumRemoved": 4765,
+    "waveSupersededPct": 99.98,
+    "surveyEligibleFqdns": 32210,
+    "surveySampledFqdns": 1572,
+    "surveyStrataCount": 77,
+    "surveyActiveTls": 1055,
+    "surveyUnreachable": 500,
+    "surveyExcludedMismatch": 17,
+    "surveyRawCounts": {
+      "sameCa": 303,
+      "sameBrandNewCa": 410,
+      "secomTempGlobalSign": 162,
+      "otherExternalCa": 155,
+      "stillRevoked": 25
+    },
+    "surveyWeightedPct": {
+      "sameCa": 34.4,
+      "sameBrandNewCa": 37.2,
+      "secomTempGlobalSign": 10.6,
+      "otherExternalCa": 15.2,
+      "stillRevoked": 2.6
+    },
+    "stillRevokedByWave": {
+      "2026-12-19": 12,
+      "2026-12-22": 7,
+      "2026-12-26": 6
+    },
+    "stillRevokedByBrand": {
+      "JPRS": 10,
+      "NII": 6,
+      "SECOM": 9
+    },
+    "keyAlgShift": {
+      "RSA->RSA": 935,
+      "RSA->ECC": 48,
+      "ECC->RSA": 6,
+      "ECC->ECC": 41
+    },
+    "wildcardAdoptedCount": 25,
+    "replacedTotal": 1030
+  },
+  "bugzillaProgress": [
+    {
+      "asOfJst": "12/18 14:53",
+      "source": "Bug 2104473 #c3",
+      "tlsRevoked": 5551,
+      "tlsUnrevoked": 103483,
+      "tlsExpired": 43883,
+      "smimeStatus": "402 / 1,926",
+      "note": "一括失効前日（母数 TLS 152,917 + S/MIME 2,341）"
+    },
+    {
+      "asOfJst": "12/19 21:56",
+      "source": "Bug 2104473 #c7",
+      "tlsRevoked": 92950,
+      "tlsUnrevoked": 15110,
+      "tlsExpired": 44857,
+      "smimeStatus": "2,327 / 0",
+      "note": "第1波（12/19 18:00 JSTまでの一括失効）完了・S/MIME全件完了"
+    },
+    {
+      "asOfJst": "12/22 17:17",
+      "source": "Bug 2104473 #c11",
+      "tlsRevoked": 101380,
+      "tlsUnrevoked": 4170,
+      "tlsExpired": 47367,
+      "smimeStatus": "2,327 / 0",
+      "note": "第2波（JPRS報告分 10,855件）の失効完了"
+    },
+    {
+      "asOfJst": "12/25 10:47",
+      "source": "Bug 2104473 #c14",
+      "tlsRevoked": 99059,
+      "tlsUnrevoked": 4028,
+      "tlsExpired": 49833,
+      "smimeStatus": "2,322 / 0",
+      "note": "未発行SECOM SR3 precert 3件追加（母数152,920）・期限到来分がExpiredへ移動"
+    },
+    {
+      "asOfJst": "12/26 13:14",
+      "source": "Bug 2104473 #c15",
+      "tlsRevoked": 102062,
+      "tlsUnrevoked": 0,
+      "tlsExpired": 50858,
+      "smimeStatus": "2,322 / 0",
+      "note": "第3波（重要インフラ等猶予分）完了・未失効ゼロ到達"
+    }
+  ],
+  "dailyObservedRevocations": [
+    {
+      "date": "12/19 (土)",
+      "total": 87846,
+      "jprs": 61537,
+      "secom": 7652,
+      "nii": 18657,
+      "label": "第1波：原則一括失効（JPRS ACME/再発行済・SECOM・NII）"
+    },
+    {
+      "date": "12/20 (日)",
+      "total": 1,
+      "jprs": 1,
+      "secom": 0,
+      "nii": 0,
+      "label": "外部指摘のgo.jp証明書1件（13:55:43 JST、Bugzillaと秒単位一致）"
+    },
+    {
+      "date": "12/21 (月)",
+      "total": 24,
+      "jprs": 7,
+      "secom": 4,
+      "nii": 13,
+      "label": "個別更新・通常失効分"
+    },
+    {
+      "date": "12/22 (火)",
+      "total": 10881,
+      "jprs": 10869,
+      "secom": 2,
+      "nii": 10,
+      "label": "第2波：JPRS従来版・非重要インフラ分（11時時点JPRS 10,855件が公式報告と完全一致）"
+    },
+    {
+      "date": "12/23 (水)",
+      "total": 70,
+      "jprs": 4,
+      "secom": 0,
+      "nii": 66,
+      "label": "NII G8 RSA 65件等の個別失効"
+    },
+    {
+      "date": "12/24 (木)",
+      "total": 20,
+      "jprs": 5,
+      "secom": 3,
+      "nii": 12,
+      "label": "SECOM SR3未発行precert 3件（16:37:08–10 JST、Bugzilla報告と秒単位一致）"
+    },
+    {
+      "date": "12/25 (金)",
+      "total": 28,
+      "jprs": 22,
+      "secom": 1,
+      "nii": 5,
+      "label": "最終失効前日の個別処理分"
+    },
+    {
+      "date": "12/26 (土)",
+      "total": 4093,
+      "jprs": 0,
+      "secom": 2339,
+      "nii": 1754,
+      "label": "第3波：SECOM・NII猶予分の集中失効（12:00:05–13:14:17 JST、JPRSは0件）"
+    },
+    {
+      "date": "12/27 (日)",
+      "total": 0,
+      "jprs": 0,
+      "secom": 0,
+      "nii": 0,
+      "label": "追加失効ゼロ（収束確認）"
+    },
+    {
+      "date": "12/28 (月)",
+      "total": 28,
+      "jprs": 21,
+      "secom": 6,
+      "nii": 1,
+      "label": "通常運用レベル（期限切れ削除が優勢）"
+    }
+  ],
+  "caCatalog": [
+    {
+      "slug": "jprs-dv-g4",
+      "cn": "JPRS Domain Validation Authority - G4",
+      "shortName": "JPRS DV G4",
+      "brand": "JPRS",
+      "valType": "DV",
+      "keyAlg": "RSA",
+      "generation": "旧世代 (G4)",
+      "operationalNote": "新規発行終了 → 2024 G1へ移行",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 26795,
+      "ctUniqueCns": 26628,
+      "ctWildcards": 992,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 10358,
+      "sectors": {
+        "ac.jp": 251,
+        "go.jp": 71,
+        "lg.jp": 264,
+        "ed.jp": 201,
+        "co.jp": 7674,
+        "or.jp": 1158,
+        "ne/gr/ad.jp": 460,
+        "jp": 7543,
+        "com": 6942,
+        "other": 2231
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 7772,
+      "crlLatestCount": 17815,
+      "crlWave1219": 6663,
+      "crlWave1222": 10042,
+      "crlWave1226": 0,
+      "crlOtherDays": 1,
+      "crlWindows": {
+        "2026-12-19": "13:30:27–13:54:29",
+        "2026-12-22": "08:54:43–09:30:27"
+      },
+      "crlReasons": {
+        "superseded": 16735,
+        "unspecified": 1036,
+        "cessation_of_operation": 44
+      },
+      "survey": {
+        "sampled": 270,
+        "activeTls": 236,
+        "unreachable": 32,
+        "excludedMismatch": 2,
+        "sameCa": 0,
+        "sameBrandNewCa": 184,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 45,
+        "stillRevoked": 7,
+        "keptOvEv": 0,
+        "shiftedToDv": 0,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 184
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 36
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 4
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 2
+          },
+          {
+            "name": "GlobalSign",
+            "count": 2
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "JPRS DV RSA CA 2024 G1",
+            "count": 184
+          },
+          {
+            "cn": "YR1",
+            "count": 15
+          },
+          {
+            "cn": "YR2",
+            "count": 12
+          },
+          {
+            "cn": "YE1",
+            "count": 5
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jprs-ov-g4",
+      "cn": "JPRS Organization Validation Authority - G4",
+      "shortName": "JPRS OV G4",
+      "brand": "JPRS",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "旧世代 (G4)",
+      "operationalNote": "新規発行終了 → 2024 G1へ移行",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 1120,
+      "ctUniqueCns": 1108,
+      "ctWildcards": 132,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 437,
+      "sectors": {
+        "ac.jp": 16,
+        "go.jp": 7,
+        "lg.jp": 11,
+        "ed.jp": 7,
+        "co.jp": 507,
+        "or.jp": 79,
+        "ne/gr/ad.jp": 21,
+        "jp": 271,
+        "com": 147,
+        "other": 54
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 639,
+      "crlLatestCount": 727,
+      "crlWave1219": 599,
+      "crlWave1222": 88,
+      "crlWave1226": 0,
+      "crlOtherDays": 0,
+      "crlWindows": {
+        "2026-12-19": "15:08:18–15:10:02",
+        "2026-12-22": "09:33:02–09:33:18"
+      },
+      "crlReasons": {
+        "superseded": 693,
+        "unspecified": 33,
+        "key_compromise": 1
+      },
+      "survey": {
+        "sampled": 164,
+        "activeTls": 140,
+        "unreachable": 22,
+        "excludedMismatch": 2,
+        "sameCa": 0,
+        "sameBrandNewCa": 132,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 8,
+        "stillRevoked": 0,
+        "keptOvEv": 119,
+        "shiftedToDv": 21,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 132
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 4
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 3
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "JPRS OV RSA CA 2024 G1",
+            "count": 118
+          },
+          {
+            "cn": "JPRS DV RSA CA 2024 G1",
+            "count": 14
+          },
+          {
+            "cn": "YE1",
+            "count": 3
+          },
+          {
+            "cn": "Amazon RSA 2048 S22",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jprs-dv-rsa-2024-g1",
+      "cn": "JPRS DV RSA CA 2024 G1",
+      "shortName": "JPRS DV RSA 2024 G1",
+      "brand": "JPRS",
+      "valType": "DV",
+      "keyAlg": "RSA",
+      "generation": "現行世代 (2024 G1)",
+      "operationalNote": "現行主力（ACME/ARI対応含）",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 1355,
+      "ctUniqueCns": 1345,
+      "ctWildcards": 33,
+      "unpairedPrecerts": 25223,
+      "eligibleActiveFqdns": 419,
+      "sectors": {
+        "ac.jp": 8,
+        "go.jp": 3,
+        "lg.jp": 15,
+        "ed.jp": 15,
+        "co.jp": 327,
+        "or.jp": 34,
+        "ne/gr/ad.jp": 21,
+        "jp": 436,
+        "com": 379,
+        "other": 117
+      },
+      "precertSectors": {
+        "ac.jp": 287,
+        "go.jp": 62,
+        "lg.jp": 304,
+        "ed.jp": 201,
+        "co.jp": 6509,
+        "or.jp": 914,
+        "ne/gr/ad.jp": 458,
+        "jp": 7373,
+        "com": 7018,
+        "other": 2097
+      },
+      "crlFirstCount": 54841,
+      "crlLatestCount": 52247,
+      "crlWave1219": 52297,
+      "crlWave1222": 712,
+      "crlWave1226": 0,
+      "crlOtherDays": 56,
+      "crlWindows": {
+        "2026-12-19": "01:08:30–18:06:05",
+        "2026-12-22": "09:30:27–23:01:46"
+      },
+      "crlReasons": {
+        "superseded": 49737,
+        "unspecified": 2391,
+        "cessation_of_operation": 106,
+        "key_compromise": 13
+      },
+      "survey": {
+        "sampled": 161,
+        "activeTls": 141,
+        "unreachable": 19,
+        "excludedMismatch": 1,
+        "sameCa": 125,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 13,
+        "stillRevoked": 3,
+        "keptOvEv": 0,
+        "shiftedToDv": 0,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 125
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 6
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 5
+          },
+          {
+            "name": "Google Trust Services",
+            "count": 1
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "JPRS DV RSA CA 2024 G1",
+            "count": 125
+          },
+          {
+            "cn": "YR2",
+            "count": 2
+          },
+          {
+            "cn": "YE1",
+            "count": 2
+          },
+          {
+            "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jprs-ov-rsa-2024-g1",
+      "cn": "JPRS OV RSA CA 2024 G1",
+      "shortName": "JPRS OV RSA 2024 G1",
+      "brand": "JPRS",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "現行世代 (2024 G1)",
+      "operationalNote": "現行主力（従来版/ACME）",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 38,
+      "ctUniqueCns": 38,
+      "ctWildcards": 11,
+      "unpairedPrecerts": 1485,
+      "eligibleActiveFqdns": 25,
+      "sectors": {
+        "ac.jp": 3,
+        "go.jp": 1,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 16,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 12,
+        "com": 5,
+        "other": 1
+      },
+      "precertSectors": {
+        "ac.jp": 15,
+        "go.jp": 12,
+        "lg.jp": 17,
+        "ed.jp": 4,
+        "co.jp": 698,
+        "or.jp": 133,
+        "ne/gr/ad.jp": 39,
+        "jp": 312,
+        "com": 206,
+        "other": 49
+      },
+      "crlFirstCount": 2096,
+      "crlLatestCount": 2125,
+      "crlWave1219": 1978,
+      "crlWave1222": 27,
+      "crlWave1226": 0,
+      "crlOtherDays": 3,
+      "crlWindows": {
+        "2026-12-19": "15:10:03–15:16:56",
+        "2026-12-22": "09:33:18–11:09:59"
+      },
+      "crlReasons": {
+        "superseded": 2008,
+        "unspecified": 116,
+        "cessation_of_operation": 1
+      },
+      "survey": {
+        "sampled": 25,
+        "activeTls": 22,
+        "unreachable": 3,
+        "excludedMismatch": 0,
+        "sameCa": 17,
+        "sameBrandNewCa": 1,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 4,
+        "stillRevoked": 0,
+        "keptOvEv": 17,
+        "shiftedToDv": 5,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 18
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 2
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 2
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "JPRS OV RSA CA 2024 G1",
+            "count": 17
+          },
+          {
+            "cn": "JPRS DV RSA CA 2024 G1",
+            "count": 1
+          },
+          {
+            "cn": "YE1",
+            "count": 1
+          },
+          {
+            "cn": "Amazon RSA 2048 M01",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jprs-dv-ecc-2024-g1",
+      "cn": "JPRS DV ECC CA 2024 G1",
+      "shortName": "JPRS DV ECC 2024 G1",
+      "brand": "JPRS",
+      "valType": "DV",
+      "keyAlg": "ECC",
+      "generation": "現行世代 (2024 G1)",
+      "operationalNote": "対象証明書・CRL掲載とも0件",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 0,
+      "ctUniqueCns": 0,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 0,
+      "sectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 0,
+      "crlLatestCount": 0,
+      "crlWave1219": 0,
+      "crlWave1222": 0,
+      "crlWave1226": 0,
+      "crlOtherDays": 0,
+      "crlWindows": {},
+      "crlReasons": {},
+      "survey": {
+        "sampled": 0,
+        "activeTls": 0,
+        "unreachable": 0,
+        "excludedMismatch": 0,
+        "sameCa": 0,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 0,
+        "stillRevoked": 0,
+        "keptOvEv": 0,
+        "shiftedToDv": 0,
+        "topDestinations": [],
+        "topIntermediateCns": []
+      }
+    },
+    {
+      "slug": "jprs-ov-ecc-2024-g1",
+      "cn": "JPRS OV ECC CA 2024 G1",
+      "shortName": "JPRS OV ECC 2024 G1",
+      "brand": "JPRS",
+      "valType": "OV",
+      "keyAlg": "ECC",
+      "generation": "現行世代 (2024 G1)",
+      "operationalNote": "対象証明書・CRL掲載とも0件",
+      "cutoffUtc": "2026-11-05T14:00:00Z",
+      "ctMatched": 0,
+      "ctUniqueCns": 0,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 0,
+      "sectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 0,
+      "crlLatestCount": 0,
+      "crlWave1219": 0,
+      "crlWave1222": 0,
+      "crlWave1226": 0,
+      "crlOtherDays": 0,
+      "crlWindows": {},
+      "crlReasons": {},
+      "survey": {
+        "sampled": 0,
+        "activeTls": 0,
+        "unreachable": 0,
+        "excludedMismatch": 0,
+        "sameCa": 0,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 0,
+        "stillRevoked": 0,
+        "keptOvEv": 0,
+        "shiftedToDv": 0,
+        "topDestinations": [],
+        "topIntermediateCns": []
+      }
+    },
+    {
+      "slug": "secom-sr3",
+      "cn": "SECOM Passport for Web SR 3.0 CA",
+      "shortName": "SECOM SR 3.0 CA",
+      "brand": "SECOM",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "旧世代 (SR3.0)",
+      "operationalNote": "新規販売終了（一時切替DV案内）",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 4349,
+      "ctUniqueCns": 4269,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 4,
+      "eligibleActiveFqdns": 2971,
+      "sectors": {
+        "ac.jp": 55,
+        "go.jp": 492,
+        "lg.jp": 667,
+        "ed.jp": 11,
+        "co.jp": 1319,
+        "or.jp": 98,
+        "ne/gr/ad.jp": 91,
+        "jp": 753,
+        "com": 644,
+        "other": 219
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 4,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 2716,
+      "crlLatestCount": 3370,
+      "crlWave1219": 2648,
+      "crlWave1222": 0,
+      "crlWave1226": 869,
+      "crlOtherDays": 3,
+      "crlWindows": {
+        "2026-12-19": "09:46:11–10:17:06",
+        "2026-12-26": "12:55:49–13:07:26"
+      },
+      "crlReasons": {
+        "superseded": 3346,
+        "cessation_of_operation": 13,
+        "unspecified": 8,
+        "affiliation_changed": 3
+      },
+      "survey": {
+        "sampled": 223,
+        "activeTls": 149,
+        "unreachable": 71,
+        "excludedMismatch": 3,
+        "sameCa": 0,
+        "sameBrandNewCa": 8,
+        "secomTempGlobalSign": 99,
+        "otherExternalCa": 35,
+        "stillRevoked": 7,
+        "keptOvEv": 16,
+        "shiftedToDv": 126,
+        "topDestinations": [
+          {
+            "name": "GlobalSign",
+            "count": 100
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 11
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 9
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 8
+          },
+          {
+            "name": "JPRS",
+            "count": 7
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "GlobalSign GCC R46 DV TLS CA 2025",
+            "count": 99
+          },
+          {
+            "cn": "SECOM Passport for Web OV RSA CA 2024",
+            "count": 8
+          },
+          {
+            "cn": "RapidSSL G5 TLS RSA4096 SHA384 2022 CA1",
+            "count": 5
+          },
+          {
+            "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "slug": "secom-ov-rsa-2024",
+      "cn": "SECOM Passport for Web OV RSA CA 2024",
+      "shortName": "SECOM OV RSA 2024",
+      "brand": "SECOM",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "現行世代 (2024)",
+      "operationalNote": "現行主力（6か月OV / 一時切替DV併用）",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 4686,
+      "ctUniqueCns": 4592,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 1,
+      "eligibleActiveFqdns": 3532,
+      "sectors": {
+        "ac.jp": 61,
+        "go.jp": 574,
+        "lg.jp": 561,
+        "ed.jp": 10,
+        "co.jp": 1494,
+        "or.jp": 158,
+        "ne/gr/ad.jp": 113,
+        "jp": 735,
+        "com": 699,
+        "other": 281
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 1,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 5131,
+      "crlLatestCount": 6383,
+      "crlWave1219": 5004,
+      "crlWave1222": 2,
+      "crlWave1226": 1470,
+      "crlOtherDays": 7,
+      "crlWindows": {
+        "2026-12-19": "10:43:11–12:00:07",
+        "2026-12-22": "11:38:05–12:00:04",
+        "2026-12-26": "12:00:05–13:14:17"
+      },
+      "crlReasons": {
+        "superseded": 6344,
+        "unspecified": 33,
+        "cessation_of_operation": 6
+      },
+      "survey": {
+        "sampled": 220,
+        "activeTls": 143,
+        "unreachable": 72,
+        "excludedMismatch": 5,
+        "sameCa": 47,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 63,
+        "otherExternalCa": 31,
+        "stillRevoked": 2,
+        "keptOvEv": 54,
+        "shiftedToDv": 87,
+        "topDestinations": [
+          {
+            "name": "GlobalSign",
+            "count": 65
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 47
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 13
+          },
+          {
+            "name": "Amazon Trust Services (ACM)",
+            "count": 7
+          },
+          {
+            "name": "JPRS",
+            "count": 4
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "GlobalSign GCC R46 DV TLS CA 2025",
+            "count": 63
+          },
+          {
+            "cn": "SECOM Passport for Web OV RSA CA 2024",
+            "count": 47
+          },
+          {
+            "cn": "RapidSSL G5 TLS RSA4096 SHA384 2022 CA1",
+            "count": 7
+          },
+          {
+            "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+            "count": 5
+          }
+        ]
+      }
+    },
+    {
+      "slug": "secom-ov-ecc-2024",
+      "cn": "SECOM Passport for Web OV ECC CA 2024",
+      "shortName": "SECOM OV ECC 2024",
+      "brand": "SECOM",
+      "valType": "OV",
+      "keyAlg": "ECC",
+      "generation": "現行世代 (2024)",
+      "operationalNote": "検証用サイト4件のみ（12/3期限切れ）",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 4,
+      "ctUniqueCns": 4,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 0,
+      "sectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 4,
+        "other": 0
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 10,
+      "crlLatestCount": 10,
+      "crlWave1219": 0,
+      "crlWave1222": 0,
+      "crlWave1226": 0,
+      "crlOtherDays": 4,
+      "crlWindows": {},
+      "crlReasons": {
+        "superseded": 10
+      },
+      "survey": {
+        "sampled": 0,
+        "activeTls": 0,
+        "unreachable": 0,
+        "excludedMismatch": 0,
+        "sameCa": 0,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 0,
+        "stillRevoked": 0,
+        "keptOvEv": 0,
+        "shiftedToDv": 0,
+        "topDestinations": [],
+        "topIntermediateCns": []
+      }
+    },
+    {
+      "slug": "nii-g8-rsa",
+      "cn": "NII Open Domain CA - G8 RSA",
+      "shortName": "NII UPKI G8 RSA",
+      "brand": "NII",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "現行世代 (G8)",
+      "operationalNote": "学術機関向け現行主力（ACME対応含）",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 16670,
+      "ctUniqueCns": 15936,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 3,
+      "eligibleActiveFqdns": 13785,
+      "sectors": {
+        "ac.jp": 14998,
+        "go.jp": 642,
+        "lg.jp": 0,
+        "ed.jp": 32,
+        "co.jp": 0,
+        "or.jp": 73,
+        "ne/gr/ad.jp": 33,
+        "jp": 848,
+        "com": 28,
+        "other": 16
+      },
+      "precertSectors": {
+        "ac.jp": 2,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 1,
+        "other": 0
+      },
+      "crlFirstCount": 18718,
+      "crlLatestCount": 19754,
+      "crlWave1219": 17224,
+      "crlWave1222": 8,
+      "crlWave1226": 1647,
+      "crlOtherDays": 91,
+      "crlWindows": {
+        "2026-12-19": "08:46:06–14:11:22",
+        "2026-12-22": "09:36:07–23:16:06",
+        "2026-12-26": "12:30:26–12:51:25"
+      },
+      "crlReasons": {
+        "superseded": 19120,
+        "unspecified": 220,
+        "cessation_of_operation": 307,
+        "key_compromise": 75,
+        "affiliation_changed": 32
+      },
+      "survey": {
+        "sampled": 248,
+        "activeTls": 116,
+        "unreachable": 131,
+        "excludedMismatch": 1,
+        "sameCa": 100,
+        "sameBrandNewCa": 3,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 10,
+        "stillRevoked": 3,
+        "keptOvEv": 103,
+        "shiftedToDv": 10,
+        "topDestinations": [
+          {
+            "name": "NII UPKI",
+            "count": 103
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 7
+          },
+          {
+            "name": "Google Trust Services",
+            "count": 2
+          },
+          {
+            "name": "GlobalSign",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "NII Open Domain CA - G8 RSA",
+            "count": 100
+          },
+          {
+            "cn": "NII Open Domain CA - G8 ECC",
+            "count": 3
+          },
+          {
+            "cn": "YR2",
+            "count": 3
+          },
+          {
+            "cn": "YE1",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nii-g8-ecc",
+      "cn": "NII Open Domain CA - G8 ECC",
+      "shortName": "NII UPKI G8 ECC",
+      "brand": "NII",
+      "valType": "OV",
+      "keyAlg": "ECC",
+      "generation": "現行世代 (G8)",
+      "operationalNote": "学術機関向け現行（ECC）",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 41,
+      "ctUniqueCns": 35,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 27,
+      "sectors": {
+        "ac.jp": 30,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 2,
+        "com": 6,
+        "other": 3
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 310,
+      "crlLatestCount": 297,
+      "crlWave1219": 280,
+      "crlWave1222": 1,
+      "crlWave1226": 2,
+      "crlOtherDays": 0,
+      "crlWindows": {
+        "2026-12-19": "10:00:15–10:03:40",
+        "2026-12-22": "23:36:06–23:36:06",
+        "2026-12-26": "12:29:09–12:29:10"
+      },
+      "crlReasons": {
+        "superseded": 274,
+        "unspecified": 8,
+        "cessation_of_operation": 14,
+        "key_compromise": 1
+      },
+      "survey": {
+        "sampled": 27,
+        "activeTls": 15,
+        "unreachable": 12,
+        "excludedMismatch": 0,
+        "sameCa": 14,
+        "sameBrandNewCa": 0,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 1,
+        "stillRevoked": 0,
+        "keptOvEv": 14,
+        "shiftedToDv": 1,
+        "topDestinations": [
+          {
+            "name": "NII UPKI",
+            "count": 14
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "NII Open Domain CA - G8 ECC",
+            "count": 14
+          },
+          {
+            "cn": "YE2",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nii-g7-rsa",
+      "cn": "NII Open Domain CA - G7 RSA",
+      "shortName": "NII UPKI G7 RSA",
+      "brand": "NII",
+      "valType": "OV",
+      "keyAlg": "RSA",
+      "generation": "旧世代 (G7)",
+      "operationalNote": "旧世代 → G8 RSA/ECCへ移行",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 1883,
+      "ctUniqueCns": 1846,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 531,
+      "sectors": {
+        "ac.jp": 1703,
+        "go.jp": 77,
+        "lg.jp": 0,
+        "ed.jp": 4,
+        "co.jp": 0,
+        "or.jp": 5,
+        "ne/gr/ad.jp": 1,
+        "jp": 93,
+        "com": 0,
+        "other": 0
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 1230,
+      "crlLatestCount": 1129,
+      "crlWave1219": 1032,
+      "crlWave1222": 1,
+      "crlWave1226": 102,
+      "crlOtherDays": 4,
+      "crlWindows": {
+        "2026-12-19": "09:51:59–10:04:17",
+        "2026-12-22": "18:16:06–18:16:06",
+        "2026-12-26": "12:30:31–12:31:53"
+      },
+      "crlReasons": {
+        "superseded": 1072,
+        "key_compromise": 4,
+        "cessation_of_operation": 30,
+        "unspecified": 19,
+        "affiliation_changed": 4
+      },
+      "survey": {
+        "sampled": 150,
+        "activeTls": 61,
+        "unreachable": 87,
+        "excludedMismatch": 2,
+        "sameCa": 0,
+        "sameBrandNewCa": 52,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 6,
+        "stillRevoked": 3,
+        "keptOvEv": 53,
+        "shiftedToDv": 5,
+        "topDestinations": [
+          {
+            "name": "NII UPKI",
+            "count": 52
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 4
+          },
+          {
+            "name": "Google Trust Services",
+            "count": 1
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "NII Open Domain CA - G8 RSA",
+            "count": 52
+          },
+          {
+            "cn": "YE2",
+            "count": 2
+          },
+          {
+            "cn": "YR1",
+            "count": 1
+          },
+          {
+            "cn": "WE1",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nii-g7-ecc",
+      "cn": "NII Open Domain CA - G7 ECC",
+      "shortName": "NII UPKI G7 ECC",
+      "brand": "NII",
+      "valType": "OV",
+      "keyAlg": "ECC",
+      "generation": "旧世代 (G7)",
+      "operationalNote": "旧世代 → G8 ECC/RSAへ移行",
+      "cutoffUtc": "2026-11-05T10:57:00Z",
+      "ctMatched": 160,
+      "ctUniqueCns": 151,
+      "ctWildcards": 0,
+      "unpairedPrecerts": 0,
+      "eligibleActiveFqdns": 125,
+      "sectors": {
+        "ac.jp": 85,
+        "go.jp": 24,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 1,
+        "ne/gr/ad.jp": 0,
+        "jp": 39,
+        "com": 11,
+        "other": 0
+      },
+      "precertSectors": {
+        "ac.jp": 0,
+        "go.jp": 0,
+        "lg.jp": 0,
+        "ed.jp": 0,
+        "co.jp": 0,
+        "or.jp": 0,
+        "ne/gr/ad.jp": 0,
+        "jp": 0,
+        "com": 0,
+        "other": 0
+      },
+      "crlFirstCount": 154,
+      "crlLatestCount": 140,
+      "crlWave1219": 121,
+      "crlWave1222": 0,
+      "crlWave1226": 3,
+      "crlOtherDays": 0,
+      "crlWindows": {
+        "2026-12-19": "09:56:05–10:01:51",
+        "2026-12-26": "12:29:18–12:29:19"
+      },
+      "crlReasons": {
+        "superseded": 116,
+        "cessation_of_operation": 21,
+        "unspecified": 2,
+        "key_compromise": 1
+      },
+      "survey": {
+        "sampled": 84,
+        "activeTls": 32,
+        "unreachable": 51,
+        "excludedMismatch": 1,
+        "sameCa": 0,
+        "sameBrandNewCa": 30,
+        "secomTempGlobalSign": 0,
+        "otherExternalCa": 2,
+        "stillRevoked": 0,
+        "keptOvEv": 30,
+        "shiftedToDv": 2,
+        "topDestinations": [
+          {
+            "name": "NII UPKI",
+            "count": 30
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 1
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 1
+          }
+        ],
+        "topIntermediateCns": [
+          {
+            "cn": "NII Open Domain CA - G8 ECC",
+            "count": 27
+          },
+          {
+            "cn": "NII Open Domain CA - G8 RSA",
+            "count": 3
+          },
+          {
+            "cn": "YR2",
+            "count": 1
+          },
+          {
+            "cn": "GeoTrust TLS RSA CA G1",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "sectorMatrix": [
+    {
+      "key": "ac.jp",
+      "label": "ac.jp（大学・高専・研究機関）",
+      "description": "高等教育・学術研究",
+      "ctTotal": 17210,
+      "byBrand": {
+        "JPRS": 278,
+        "SECOM": 116,
+        "NII": 16816
+      },
+      "eligibleActiveFqdns": 13287,
+      "survey": {
+        "sampled": 394,
+        "activeTls": 200,
+        "sameCa": 96,
+        "sameBrandNewCa": 74,
+        "secomTempGlobalSign": 8,
+        "otherExternalCa": 18,
+        "stillRevoked": 4,
+        "origOvCount": 186,
+        "origOvKeptOvEv": 166,
+        "origOvShiftedDv": 20,
+        "topDestinations": [
+          {
+            "name": "NII UPKI",
+            "count": 159
+          },
+          {
+            "name": "JPRS",
+            "count": 13
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 10
+          },
+          {
+            "name": "GlobalSign",
+            "count": 9
+          }
+        ]
+      }
+    },
+    {
+      "key": "go.jp",
+      "label": "go.jp（政府機関・独法等）",
+      "description": "国の行政・公的機関",
+      "ctTotal": 1891,
+      "byBrand": {
+        "JPRS": 82,
+        "SECOM": 1066,
+        "NII": 743
+      },
+      "eligibleActiveFqdns": 1405,
+      "survey": {
+        "sampled": 106,
+        "activeTls": 62,
+        "sameCa": 15,
+        "sameBrandNewCa": 17,
+        "secomTempGlobalSign": 13,
+        "otherExternalCa": 10,
+        "stillRevoked": 7,
+        "origOvCount": 47,
+        "origOvKeptOvEv": 25,
+        "origOvShiftedDv": 22,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 13
+          },
+          {
+            "name": "NII UPKI",
+            "count": 13
+          },
+          {
+            "name": "GlobalSign",
+            "count": 13
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 9
+          }
+        ]
+      }
+    },
+    {
+      "key": "lg.jp",
+      "label": "lg.jp・自治体JP（地方公共団体）",
+      "description": "都道府県・市区町村",
+      "ctTotal": 1518,
+      "byBrand": {
+        "JPRS": 290,
+        "SECOM": 1228,
+        "NII": 0
+      },
+      "eligibleActiveFqdns": 1017,
+      "survey": {
+        "sampled": 73,
+        "activeTls": 64,
+        "sameCa": 6,
+        "sameBrandNewCa": 13,
+        "secomTempGlobalSign": 31,
+        "otherExternalCa": 14,
+        "stillRevoked": 0,
+        "origOvCount": 48,
+        "origOvKeptOvEv": 14,
+        "origOvShiftedDv": 34,
+        "topDestinations": [
+          {
+            "name": "GlobalSign",
+            "count": 33
+          },
+          {
+            "name": "JPRS",
+            "count": 11
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 11
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "key": "ed.jp",
+      "label": "ed.jp（初等中等教育・教委）",
+      "description": "小中高・教育委員会",
+      "ctTotal": 280,
+      "byBrand": {
+        "JPRS": 223,
+        "SECOM": 21,
+        "NII": 36
+      },
+      "eligibleActiveFqdns": 112,
+      "survey": {
+        "sampled": 45,
+        "activeTls": 27,
+        "sameCa": 3,
+        "sameBrandNewCa": 14,
+        "secomTempGlobalSign": 7,
+        "otherExternalCa": 2,
+        "stillRevoked": 1,
+        "origOvCount": 14,
+        "origOvKeptOvEv": 5,
+        "origOvShiftedDv": 9,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 13
+          },
+          {
+            "name": "GlobalSign",
+            "count": 7
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 4
+          },
+          {
+            "name": "Google Trust Services",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "co.jp",
+      "label": "co.jp（日本法人・企業）",
+      "description": "民間企業（属性型JP）",
+      "ctTotal": 11337,
+      "byBrand": {
+        "JPRS": 8524,
+        "SECOM": 2813,
+        "NII": 0
+      },
+      "eligibleActiveFqdns": 5409,
+      "survey": {
+        "sampled": 293,
+        "activeTls": 211,
+        "sameCa": 40,
+        "sameBrandNewCa": 107,
+        "secomTempGlobalSign": 33,
+        "otherExternalCa": 29,
+        "stillRevoked": 2,
+        "origOvCount": 131,
+        "origOvKeptOvEv": 78,
+        "origOvShiftedDv": 53,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 138
+          },
+          {
+            "name": "GlobalSign",
+            "count": 33
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 16
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 11
+          }
+        ]
+      }
+    },
+    {
+      "key": "or.jp",
+      "label": "or.jp（財団・社団・医療法人等）",
+      "description": "公益・非営利・医療等",
+      "ctTotal": 1606,
+      "byBrand": {
+        "JPRS": 1271,
+        "SECOM": 256,
+        "NII": 79
+      },
+      "eligibleActiveFqdns": 763,
+      "survey": {
+        "sampled": 77,
+        "activeTls": 56,
+        "sameCa": 14,
+        "sameBrandNewCa": 19,
+        "secomTempGlobalSign": 16,
+        "otherExternalCa": 6,
+        "stillRevoked": 1,
+        "origOvCount": 35,
+        "origOvKeptOvEv": 16,
+        "origOvShiftedDv": 19,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 29
+          },
+          {
+            "name": "GlobalSign",
+            "count": 17
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 3
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "ne/gr/ad.jp",
+      "label": "ne.jp / gr.jp / ad.jp",
+      "description": "NWサービス・任意団体等",
+      "ctTotal": 740,
+      "byBrand": {
+        "JPRS": 502,
+        "SECOM": 204,
+        "NII": 34
+      },
+      "eligibleActiveFqdns": 394,
+      "survey": {
+        "sampled": 67,
+        "activeTls": 50,
+        "sameCa": 14,
+        "sameBrandNewCa": 14,
+        "secomTempGlobalSign": 6,
+        "otherExternalCa": 15,
+        "stillRevoked": 1,
+        "origOvCount": 36,
+        "origOvKeptOvEv": 15,
+        "origOvShiftedDv": 21,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 20
+          },
+          {
+            "name": "DigiCert / GeoTrust / RapidSSL",
+            "count": 12
+          },
+          {
+            "name": "NII UPKI",
+            "count": 8
+          },
+          {
+            "name": "GlobalSign",
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "key": "jp",
+      "label": "汎用 .jp（一般JPドメイン）",
+      "description": "企業・団体・Web全般",
+      "ctTotal": 10732,
+      "byBrand": {
+        "JPRS": 8262,
+        "SECOM": 1488,
+        "NII": 982
+      },
+      "eligibleActiveFqdns": 4892,
+      "survey": {
+        "sampled": 246,
+        "activeTls": 194,
+        "sameCa": 56,
+        "sameBrandNewCa": 79,
+        "secomTempGlobalSign": 29,
+        "otherExternalCa": 28,
+        "stillRevoked": 2,
+        "origOvCount": 97,
+        "origOvKeptOvEv": 55,
+        "origOvShiftedDv": 42,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 113
+          },
+          {
+            "name": "GlobalSign",
+            "count": 31
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 19
+          },
+          {
+            "name": "NII UPKI",
+            "count": 13
+          }
+        ]
+      }
+    },
+    {
+      "key": "com",
+      "label": ".com（商用gTLD）",
+      "description": "商用サイト・EC・SaaS等",
+      "ctTotal": 8865,
+      "byBrand": {
+        "JPRS": 7473,
+        "SECOM": 1347,
+        "NII": 45
+      },
+      "eligibleActiveFqdns": 3701,
+      "survey": {
+        "sampled": 196,
+        "activeTls": 133,
+        "sameCa": 44,
+        "sameBrandNewCa": 47,
+        "secomTempGlobalSign": 14,
+        "otherExternalCa": 22,
+        "stillRevoked": 6,
+        "origOvCount": 41,
+        "origOvKeptOvEv": 17,
+        "origOvShiftedDv": 24,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 84
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 14
+          },
+          {
+            "name": "GlobalSign",
+            "count": 14
+          },
+          {
+            "name": "SECOMパスポート",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "key": "other",
+      "label": "その他（.net / .org / 新gTLD等）",
+      "description": "その他TLD",
+      "ctTotal": 2922,
+      "byBrand": {
+        "JPRS": 2403,
+        "SECOM": 500,
+        "NII": 19
+      },
+      "eligibleActiveFqdns": 1230,
+      "survey": {
+        "sampled": 75,
+        "activeTls": 58,
+        "sameCa": 15,
+        "sameBrandNewCa": 26,
+        "secomTempGlobalSign": 5,
+        "otherExternalCa": 11,
+        "stillRevoked": 1,
+        "origOvCount": 28,
+        "origOvKeptOvEv": 15,
+        "origOvShiftedDv": 13,
+        "topDestinations": [
+          {
+            "name": "JPRS",
+            "count": 36
+          },
+          {
+            "name": "Let's Encrypt",
+            "count": 6
+          },
+          {
+            "name": "GlobalSign",
+            "count": 5
+          },
+          {
+            "name": "NII UPKI",
+            "count": 4
+          }
+        ]
+      }
+    }
+  ],
+  "crlSeries": [
+    {
+      "snapshotId": "20261219T111553Z",
+      "jstLabel": "12/19 20:15",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T111610Z",
+      "jstLabel": "12/19 20:16",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T112257Z",
+      "jstLabel": "12/19 20:22",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T112710Z",
+      "jstLabel": "12/19 20:27",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T112929Z",
+      "jstLabel": "12/19 20:29",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T140004Z",
+      "jstLabel": "12/19 23:00",
+      "total": 93617,
+      "jprs": 65348,
+      "secom": 7857,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 0
+    },
+    {
+      "snapshotId": "20261219T170003Z",
+      "jstLabel": "12/20 02:00",
+      "total": 93602,
+      "jprs": 65336,
+      "secom": 7854,
+      "nii": 20412,
+      "added": 0,
+      "removed": 15,
+      "cumAdded": 0,
+      "cumRemoved": 15
+    },
+    {
+      "snapshotId": "20261219T200002Z",
+      "jstLabel": "12/20 05:00",
+      "total": 93602,
+      "jprs": 65336,
+      "secom": 7854,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 15
+    },
+    {
+      "snapshotId": "20261219T230005Z",
+      "jstLabel": "12/20 08:00",
+      "total": 93602,
+      "jprs": 65336,
+      "secom": 7854,
+      "nii": 20412,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 0,
+      "cumRemoved": 15
+    },
+    {
+      "snapshotId": "20261220T020003Z",
+      "jstLabel": "12/20 11:00",
+      "total": 93594,
+      "jprs": 65336,
+      "secom": 7853,
+      "nii": 20405,
+      "added": 0,
+      "removed": 8,
+      "cumAdded": 0,
+      "cumRemoved": 23
+    },
+    {
+      "snapshotId": "20261220T050002Z",
+      "jstLabel": "12/20 14:00",
+      "total": 93589,
+      "jprs": 65336,
+      "secom": 7851,
+      "nii": 20402,
+      "added": 0,
+      "removed": 5,
+      "cumAdded": 0,
+      "cumRemoved": 28
+    },
+    {
+      "snapshotId": "20261220T080003Z",
+      "jstLabel": "12/20 17:00",
+      "total": 93583,
+      "jprs": 65337,
+      "secom": 7851,
+      "nii": 20395,
+      "added": 1,
+      "removed": 7,
+      "cumAdded": 1,
+      "cumRemoved": 35
+    },
+    {
+      "snapshotId": "20261220T110003Z",
+      "jstLabel": "12/20 20:00",
+      "total": 93579,
+      "jprs": 65337,
+      "secom": 7851,
+      "nii": 20391,
+      "added": 0,
+      "removed": 4,
+      "cumAdded": 1,
+      "cumRemoved": 39
+    },
+    {
+      "snapshotId": "20261220T140003Z",
+      "jstLabel": "12/20 23:00",
+      "total": 93579,
+      "jprs": 65337,
+      "secom": 7851,
+      "nii": 20391,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 1,
+      "cumRemoved": 39
+    },
+    {
+      "snapshotId": "20261220T170003Z",
+      "jstLabel": "12/21 02:00",
+      "total": 93576,
+      "jprs": 65334,
+      "secom": 7851,
+      "nii": 20391,
+      "added": 0,
+      "removed": 3,
+      "cumAdded": 1,
+      "cumRemoved": 42
+    },
+    {
+      "snapshotId": "20261220T200003Z",
+      "jstLabel": "12/21 05:00",
+      "total": 93576,
+      "jprs": 65334,
+      "secom": 7851,
+      "nii": 20391,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 1,
+      "cumRemoved": 42
+    },
+    {
+      "snapshotId": "20261220T230003Z",
+      "jstLabel": "12/21 08:00",
+      "total": 93576,
+      "jprs": 65334,
+      "secom": 7851,
+      "nii": 20391,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 1,
+      "cumRemoved": 42
+    },
+    {
+      "snapshotId": "20261221T020003Z",
+      "jstLabel": "12/21 11:00",
+      "total": 93581,
+      "jprs": 65336,
+      "secom": 7851,
+      "nii": 20394,
+      "added": 10,
+      "removed": 5,
+      "cumAdded": 11,
+      "cumRemoved": 47
+    },
+    {
+      "snapshotId": "20261221T050003Z",
+      "jstLabel": "12/21 14:00",
+      "total": 93587,
+      "jprs": 65338,
+      "secom": 7851,
+      "nii": 20398,
+      "added": 7,
+      "removed": 1,
+      "cumAdded": 18,
+      "cumRemoved": 48
+    },
+    {
+      "snapshotId": "20261221T080003Z",
+      "jstLabel": "12/21 17:00",
+      "total": 93578,
+      "jprs": 65341,
+      "secom": 7851,
+      "nii": 20386,
+      "added": 6,
+      "removed": 15,
+      "cumAdded": 24,
+      "cumRemoved": 63
+    },
+    {
+      "snapshotId": "20261221T110003Z",
+      "jstLabel": "12/21 20:00",
+      "total": 93569,
+      "jprs": 65341,
+      "secom": 7850,
+      "nii": 20378,
+      "added": 1,
+      "removed": 10,
+      "cumAdded": 25,
+      "cumRemoved": 73
+    },
+    {
+      "snapshotId": "20261221T140003Z",
+      "jstLabel": "12/21 23:00",
+      "total": 93553,
+      "jprs": 65341,
+      "secom": 7848,
+      "nii": 20364,
+      "added": 0,
+      "removed": 16,
+      "cumAdded": 25,
+      "cumRemoved": 89
+    },
+    {
+      "snapshotId": "20261221T170003Z",
+      "jstLabel": "12/22 02:00",
+      "total": 93494,
+      "jprs": 65338,
+      "secom": 7802,
+      "nii": 20354,
+      "added": 0,
+      "removed": 59,
+      "cumAdded": 25,
+      "cumRemoved": 148
+    },
+    {
+      "snapshotId": "20261221T200002Z",
+      "jstLabel": "12/22 05:00",
+      "total": 93493,
+      "jprs": 65338,
+      "secom": 7802,
+      "nii": 20353,
+      "added": 0,
+      "removed": 1,
+      "cumAdded": 25,
+      "cumRemoved": 149
+    },
+    {
+      "snapshotId": "20261221T230003Z",
+      "jstLabel": "12/22 08:00",
+      "total": 93490,
+      "jprs": 65338,
+      "secom": 7802,
+      "nii": 20350,
+      "added": 0,
+      "removed": 3,
+      "cumAdded": 25,
+      "cumRemoved": 152
+    },
+    {
+      "snapshotId": "20261222T020003Z",
+      "jstLabel": "12/22 11:00",
+      "total": 104310,
+      "jprs": 76193,
+      "secom": 7801,
+      "nii": 20316,
+      "added": 10856,
+      "removed": 36,
+      "cumAdded": 10881,
+      "cumRemoved": 188
+    },
+    {
+      "snapshotId": "20261222T050004Z",
+      "jstLabel": "12/22 14:00",
+      "total": 104299,
+      "jprs": 76204,
+      "secom": 7802,
+      "nii": 20293,
+      "added": 13,
+      "removed": 24,
+      "cumAdded": 10894,
+      "cumRemoved": 212
+    },
+    {
+      "snapshotId": "20261222T080003Z",
+      "jstLabel": "12/22 17:00",
+      "total": 104267,
+      "jprs": 76204,
+      "secom": 7801,
+      "nii": 20262,
+      "added": 3,
+      "removed": 35,
+      "cumAdded": 10897,
+      "cumRemoved": 247
+    },
+    {
+      "snapshotId": "20261222T110003Z",
+      "jstLabel": "12/22 20:00",
+      "total": 104257,
+      "jprs": 76204,
+      "secom": 7799,
+      "nii": 20254,
+      "added": 4,
+      "removed": 14,
+      "cumAdded": 10901,
+      "cumRemoved": 261
+    },
+    {
+      "snapshotId": "20261222T140004Z",
+      "jstLabel": "12/22 23:00",
+      "total": 104253,
+      "jprs": 76205,
+      "secom": 7797,
+      "nii": 20251,
+      "added": 1,
+      "removed": 5,
+      "cumAdded": 10902,
+      "cumRemoved": 266
+    },
+    {
+      "snapshotId": "20261222T170004Z",
+      "jstLabel": "12/23 02:00",
+      "total": 104193,
+      "jprs": 76205,
+      "secom": 7742,
+      "nii": 20246,
+      "added": 4,
+      "removed": 64,
+      "cumAdded": 10906,
+      "cumRemoved": 330
+    },
+    {
+      "snapshotId": "20261222T230004Z",
+      "jstLabel": "12/23 08:00",
+      "total": 104183,
+      "jprs": 76205,
+      "secom": 7741,
+      "nii": 20237,
+      "added": 0,
+      "removed": 10,
+      "cumAdded": 10906,
+      "cumRemoved": 340
+    },
+    {
+      "snapshotId": "20261223T020003Z",
+      "jstLabel": "12/23 11:00",
+      "total": 104144,
+      "jprs": 76205,
+      "secom": 7741,
+      "nii": 20198,
+      "added": 5,
+      "removed": 44,
+      "cumAdded": 10911,
+      "cumRemoved": 384
+    },
+    {
+      "snapshotId": "20261223T050006Z",
+      "jstLabel": "12/23 14:00",
+      "total": 104120,
+      "jprs": 76206,
+      "secom": 7739,
+      "nii": 20175,
+      "added": 7,
+      "removed": 31,
+      "cumAdded": 10918,
+      "cumRemoved": 415
+    },
+    {
+      "snapshotId": "20261223T080004Z",
+      "jstLabel": "12/23 17:00",
+      "total": 104091,
+      "jprs": 76206,
+      "secom": 7739,
+      "nii": 20146,
+      "added": 25,
+      "removed": 54,
+      "cumAdded": 10943,
+      "cumRemoved": 469
+    },
+    {
+      "snapshotId": "20261223T110004Z",
+      "jstLabel": "12/23 20:00",
+      "total": 104093,
+      "jprs": 76207,
+      "secom": 7739,
+      "nii": 20147,
+      "added": 31,
+      "removed": 29,
+      "cumAdded": 10974,
+      "cumRemoved": 498
+    },
+    {
+      "snapshotId": "20261223T140004Z",
+      "jstLabel": "12/23 23:00",
+      "total": 104087,
+      "jprs": 76207,
+      "secom": 7739,
+      "nii": 20141,
+      "added": 0,
+      "removed": 6,
+      "cumAdded": 10974,
+      "cumRemoved": 504
+    },
+    {
+      "snapshotId": "20261223T170004Z",
+      "jstLabel": "12/24 02:00",
+      "total": 103722,
+      "jprs": 75884,
+      "secom": 7698,
+      "nii": 20140,
+      "added": 2,
+      "removed": 367,
+      "cumAdded": 10976,
+      "cumRemoved": 871
+    },
+    {
+      "snapshotId": "20261225T024906Z",
+      "jstLabel": "12/25 11:49",
+      "total": 103295,
+      "jprs": 75661,
+      "secom": 7661,
+      "nii": 19973,
+      "added": 39,
+      "removed": 466,
+      "cumAdded": 11015,
+      "cumRemoved": 1337
+    },
+    {
+      "snapshotId": "20261226T190934Z",
+      "jstLabel": "12/27 04:09",
+      "total": 105512,
+      "jprs": 74029,
+      "secom": 9929,
+      "nii": 21554,
+      "added": 4102,
+      "removed": 1885,
+      "cumAdded": 15117,
+      "cumRemoved": 3222
+    },
+    {
+      "snapshotId": "20261226T200003Z",
+      "jstLabel": "12/27 05:00",
+      "total": 105512,
+      "jprs": 74029,
+      "secom": 9929,
+      "nii": 21554,
+      "added": 0,
+      "removed": 0,
+      "cumAdded": 15117,
+      "cumRemoved": 3222
+    },
+    {
+      "snapshotId": "20261226T230003Z",
+      "jstLabel": "12/27 08:00",
+      "total": 105510,
+      "jprs": 74029,
+      "secom": 9929,
+      "nii": 21552,
+      "added": 0,
+      "removed": 2,
+      "cumAdded": 15117,
+      "cumRemoved": 3224
+    },
+    {
+      "snapshotId": "20261227T020003Z",
+      "jstLabel": "12/27 11:00",
+      "total": 105481,
+      "jprs": 74029,
+      "secom": 9929,
+      "nii": 21523,
+      "added": 0,
+      "removed": 29,
+      "cumAdded": 15117,
+      "cumRemoved": 3253
+    },
+    {
+      "snapshotId": "20261227T050002Z",
+      "jstLabel": "12/27 14:00",
+      "total": 105461,
+      "jprs": 74029,
+      "secom": 9926,
+      "nii": 21506,
+      "added": 0,
+      "removed": 20,
+      "cumAdded": 15117,
+      "cumRemoved": 3273
+    },
+    {
+      "snapshotId": "20261227T080005Z",
+      "jstLabel": "12/27 17:00",
+      "total": 105417,
+      "jprs": 74029,
+      "secom": 9924,
+      "nii": 21464,
+      "added": 0,
+      "removed": 44,
+      "cumAdded": 15117,
+      "cumRemoved": 3317
+    },
+    {
+      "snapshotId": "20261227T110005Z",
+      "jstLabel": "12/27 20:00",
+      "total": 105396,
+      "jprs": 74029,
+      "secom": 9920,
+      "nii": 21447,
+      "added": 0,
+      "removed": 21,
+      "cumAdded": 15117,
+      "cumRemoved": 3338
+    },
+    {
+      "snapshotId": "20261227T140004Z",
+      "jstLabel": "12/27 23:00",
+      "total": 105389,
+      "jprs": 74029,
+      "secom": 9917,
+      "nii": 21443,
+      "added": 0,
+      "removed": 7,
+      "cumAdded": 15117,
+      "cumRemoved": 3345
+    },
+    {
+      "snapshotId": "20261227T170002Z",
+      "jstLabel": "12/28 02:00",
+      "total": 104821,
+      "jprs": 73542,
+      "secom": 9840,
+      "nii": 21439,
+      "added": 0,
+      "removed": 568,
+      "cumAdded": 15117,
+      "cumRemoved": 3913
+    },
+    {
+      "snapshotId": "20261227T200005Z",
+      "jstLabel": "12/28 05:00",
+      "total": 104813,
+      "jprs": 73542,
+      "secom": 9840,
+      "nii": 21431,
+      "added": 0,
+      "removed": 8,
+      "cumAdded": 15117,
+      "cumRemoved": 3921
+    },
+    {
+      "snapshotId": "20261227T230002Z",
+      "jstLabel": "12/28 08:00",
+      "total": 104824,
+      "jprs": 73559,
+      "secom": 9840,
+      "nii": 21425,
+      "added": 17,
+      "removed": 6,
+      "cumAdded": 15134,
+      "cumRemoved": 3927
+    },
+    {
+      "snapshotId": "20261228T020003Z",
+      "jstLabel": "12/28 11:00",
+      "total": 104792,
+      "jprs": 73560,
+      "secom": 9839,
+      "nii": 21393,
+      "added": 5,
+      "removed": 37,
+      "cumAdded": 15139,
+      "cumRemoved": 3964
+    },
+    {
+      "snapshotId": "20261228T050003Z",
+      "jstLabel": "12/28 14:00",
+      "total": 104763,
+      "jprs": 73560,
+      "secom": 9836,
+      "nii": 21367,
+      "added": 3,
+      "removed": 32,
+      "cumAdded": 15142,
+      "cumRemoved": 3996
+    },
+    {
+      "snapshotId": "20261228T080003Z",
+      "jstLabel": "12/28 17:00",
+      "total": 104729,
+      "jprs": 73561,
+      "secom": 9832,
+      "nii": 21336,
+      "added": 1,
+      "removed": 35,
+      "cumAdded": 15143,
+      "cumRemoved": 4031
+    },
+    {
+      "snapshotId": "20261228T110005Z",
+      "jstLabel": "12/28 20:00",
+      "total": 104717,
+      "jprs": 73563,
+      "secom": 9830,
+      "nii": 21324,
+      "added": 2,
+      "removed": 14,
+      "cumAdded": 15145,
+      "cumRemoved": 4045
+    },
+    {
+      "snapshotId": "20261228T140003Z",
+      "jstLabel": "12/28 23:00",
+      "total": 104716,
+      "jprs": 73563,
+      "secom": 9830,
+      "nii": 21323,
+      "added": 0,
+      "removed": 1,
+      "cumAdded": 15145,
+      "cumRemoved": 4046
+    },
+    {
+      "snapshotId": "20261228T170003Z",
+      "jstLabel": "12/29 02:00",
+      "total": 103997,
+      "jprs": 72914,
+      "secom": 9763,
+      "nii": 21320,
+      "added": 0,
+      "removed": 719,
+      "cumAdded": 15145,
+      "cumRemoved": 4765
+    }
+  ],
+  "externalDestinations": [
+    {
+      "name": "GlobalSign",
+      "count": 168,
+      "shareOfExternalPct": 53.0,
+      "shareOfActivePct": 15.9
+    },
+    {
+      "name": "Let's Encrypt",
+      "count": 69,
+      "shareOfExternalPct": 21.8,
+      "shareOfActivePct": 6.5
+    },
+    {
+      "name": "DigiCert / GeoTrust / RapidSSL",
+      "count": 37,
+      "shareOfExternalPct": 11.7,
+      "shareOfActivePct": 3.5
+    },
+    {
+      "name": "Amazon Trust Services (ACM)",
+      "count": 24,
+      "shareOfExternalPct": 7.6,
+      "shareOfActivePct": 2.3
+    },
+    {
+      "name": "JPRS",
+      "count": 11,
+      "shareOfExternalPct": 3.5,
+      "shareOfActivePct": 1.0
+    },
+    {
+      "name": "Google Trust Services",
+      "count": 5,
+      "shareOfExternalPct": 1.6,
+      "shareOfActivePct": 0.5
+    },
+    {
+      "name": "GoDaddy",
+      "count": 2,
+      "shareOfExternalPct": 0.6,
+      "shareOfActivePct": 0.2
+    },
+    {
+      "name": "FujiSSL",
+      "count": 1,
+      "shareOfExternalPct": 0.3,
+      "shareOfActivePct": 0.1
+    }
+  ],
+  "allActiveDestinations": [
+    {
+      "name": "JPRS",
+      "count": 470,
+      "pct": 44.5
+    },
+    {
+      "name": "NII UPKI",
+      "count": 199,
+      "pct": 18.9
+    },
+    {
+      "name": "GlobalSign",
+      "count": 168,
+      "pct": 15.9
+    },
+    {
+      "name": "Let's Encrypt",
+      "count": 69,
+      "pct": 6.5
+    },
+    {
+      "name": "SECOMパスポート",
+      "count": 55,
+      "pct": 5.2
+    },
+    {
+      "name": "DigiCert / GeoTrust / RapidSSL",
+      "count": 37,
+      "pct": 3.5
+    },
+    {
+      "name": "失効済み証明書を継続提示",
+      "count": 25,
+      "pct": 2.4
+    },
+    {
+      "name": "Amazon Trust Services (ACM)",
+      "count": 24,
+      "pct": 2.3
+    },
+    {
+      "name": "Google Trust Services",
+      "count": 5,
+      "pct": 0.5
+    },
+    {
+      "name": "GoDaddy",
+      "count": 2,
+      "pct": 0.2
+    },
+    {
+      "name": "FujiSSL",
+      "count": 1,
+      "pct": 0.1
+    }
+  ],
+  "expiryHorizon": [
+    {
+      "month": "2027-01",
+      "sameOrBrand": 129,
+      "secomTempGs": 0,
+      "externalOther": 2,
+      "total": 131
+    },
+    {
+      "month": "2027-02",
+      "sameOrBrand": 114,
+      "secomTempGs": 0,
+      "externalOther": 38,
+      "total": 152
+    },
+    {
+      "month": "2027-03",
+      "sameOrBrand": 246,
+      "secomTempGs": 0,
+      "externalOther": 52,
+      "total": 298
+    },
+    {
+      "month": "2027-04",
+      "sameOrBrand": 9,
+      "secomTempGs": 0,
+      "externalOther": 11,
+      "total": 20
+    },
+    {
+      "month": "2027-05",
+      "sameOrBrand": 15,
+      "secomTempGs": 0,
+      "externalOther": 14,
+      "total": 29
+    },
+    {
+      "month": "2027-06",
+      "sameOrBrand": 91,
+      "secomTempGs": 1,
+      "externalOther": 12,
+      "total": 104
+    },
+    {
+      "month": "2027-07",
+      "sameOrBrand": 109,
+      "secomTempGs": 161,
+      "externalOther": 25,
+      "total": 295
+    },
+    {
+      "month": "2027-08以降",
+      "sameOrBrand": 0,
+      "secomTempGs": 0,
+      "externalOther": 1,
+      "total": 1
+    }
+  ],
+  "probeArchetypes": [
+    {
+      "pattern": "同ブランド新世代CA・同一CAへ計画的切替",
+      "count": 5,
+      "brands": "JPRS DV G4→2024 G1 (2件) / NII G7→G8 (2件) / NII G8更新 (1件)",
+      "timing": "12/03〜12/21に新証明書発行・実機配備完了",
+      "lesson": "ACMEまたはキャンパスRA等の既存フローに乗った層は失効前に無停止で移行完了"
+    },
+    {
+      "pattern": "12/22第2波で失効後にLet's Encryptへ緊急移行",
+      "count": 4,
+      "brands": "JPRS DV G4 → Let's Encrypt YR1/YR2 (4件)",
+      "timing": "12/22 09:14〜09:30失効 → 12/23〜12/30にLE発行・復旧",
+      "lesson": "旧DV従来版で未対応のまま12/22失効を迎え、事後に無償ACME（Let's Encrypt）へ切り替えて復旧"
+    },
+    {
+      "pattern": "重要インフラ12/26猶予中にGlobalSign DVへ一時切替",
+      "count": 1,
+      "brands": "SECOM SR3 (go.jp) → GlobalSign GCC R46 DV",
+      "timing": "12/23にGlobalSign DV配備 → 12/26 12:57:43に旧SR3失効",
+      "lesson": "12/19一括失効から猶予除外され、公式一時切替DVで無停止移行後に最終波で失効"
+    },
+    {
+      "pattern": "一時切替DV発行後にSECOM OV再発行（外部TLS非応答）",
+      "count": 1,
+      "brands": "SECOM OV RSA 2024（CT上で12/16 GlobalSign DV→12/17・21 SECOM OV）",
+      "timing": "12/19 10:57失効前に2段階発行",
+      "lesson": "SECOM公式FAQ通りの『まずGlobalSign一時切替→審査完了後にSECOM OV本発行』の典型的2段階軌跡"
+    },
+    {
+      "pattern": "CT上で再発行済みだがWebサーバー未反映のまま失効",
+      "count": 2,
+      "brands": "JPRS DV RSA 2024 G1 (2件)",
+      "timing": "12/14に新証明書がCT記録 → 12/19 14:54–55に旧証明書失効 → 実機は旧証明書のまま",
+      "lesson": "JPRSは『新証明書の発行完了』を条件に12/19失効を実施したため、サーバー適用・reload漏れが直撃"
+    },
+    {
+      "pattern": "未再発行のまま失効済み証明書を継続提示",
+      "count": 4,
+      "brands": "JPRS OV G4 (2件、うち1件は12/31期限切れも重複) / SECOM OV 2024 (1件) / NII G8 (1件)",
+      "timing": "12/19または12/22にCRL/OCSPともREVOKED到達後も旧証明書を提示",
+      "lesson": "担当者の認知漏れや更改放置により、OCSPステープリング環境や厳格クライアントで接続障害が継続"
+    }
+  ]
+}
