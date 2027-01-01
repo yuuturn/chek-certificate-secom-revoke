@@ -20,6 +20,7 @@ import {
   Theme
 } from '@radix-ui/themes';
 import {
+  BarChartIcon,
   CheckCircledIcon,
   CrossCircledIcon,
   ExclamationTriangleIcon,
@@ -183,17 +184,23 @@ export default function Checker() {
                   </Text>
                 </Box>
               </Flex>
-              <Link
-                href={REPOSITORY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                color="gray"
-                size="2"
-                className="header-link"
-              >
-                GitHub
-                <ExternalLinkIcon width={12} height={12} aria-hidden="true" />
-              </Link>
+              <div className="header-nav">
+                <Link href="/analysis/" size="2" weight="bold" className="header-link">
+                  <BarChartIcon width={14} height={14} aria-hidden="true" />
+                  事後分析レポート
+                </Link>
+                <Link
+                  href={REPOSITORY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="gray"
+                  size="2"
+                  className="header-link"
+                >
+                  GitHub
+                  <ExternalLinkIcon width={12} height={12} aria-hidden="true" />
+                </Link>
+              </div>
             </Flex>
           </Container>
         </header>
@@ -211,16 +218,34 @@ export default function Checker() {
               </Text>
             </section>
 
+            <Callout.Root color="teal" variant="soft" size="2" role="note" className="deadline-callout">
+              <Callout.Icon>
+                <BarChartIcon width={16} height={16} aria-hidden="true" />
+              </Callout.Icon>
+              <Callout.Text>
+                <Text weight="bold">
+                  中間CA・分野別の影響と更新・他社CA移行の「事後分析レポート」を公開しました。
+                </Text>
+                <Text as="p" size="2">
+                  認証局側の失効処理は2026年12月26日に全件完了しましたが、Webサーバー側で旧証明書のまま残っているサイト（CRL/OCSP上は失効済みでもChrome等では警告が出ないケース）が現在も一部残存しています。全体の傾向分析は{" "}
+                  <Link href="/analysis/" weight="bold">
+                    インシデント事後分析レポート（/analysis/）
+                  </Link>
+                  {" "}をご覧ください。
+                </Text>
+              </Callout.Text>
+            </Callout.Root>
+
             <Callout.Root color="red" variant="soft" size="2" role="note" className="deadline-callout">
               <Callout.Icon>
                 <ExclamationTriangleIcon width={16} height={16} aria-hidden="true" />
               </Callout.Icon>
               <Callout.Text>
                 <Text weight="bold">
-                  対象証明書は{INCIDENT_DEADLINE_LABEL}から順次失効します。
+                  対象証明書は{INCIDENT_DEADLINE_LABEL}から順次失効しました（12月26日完了）。
                 </Text>
                 <Text as="p" size="2">
-                  JPRSは一部の証明書の失効日を2026年12月22日（火）・26日（土）に延期しました。SECOMの公開告知とNII UPKIのお知らせは{INCIDENT_DEADLINE_LABEL}のままです。
+                  JPRSは一部の証明書の失効日を2026年12月22日（火）・26日（土）に延期しました。SECOMの公開告知とNII UPKIのお知らせは{INCIDENT_DEADLINE_LABEL}（一部12月26日延期）です。現在も「再発行が必要」と表示される場合、すでに失効済みの旧証明書をサーバーが提示し続けています。
                 </Text>
               </Callout.Text>
             </Callout.Root>
@@ -717,15 +742,20 @@ export default function Checker() {
                 データ更新: {INCIDENT_UPDATED_LABEL} ・ 失効予定日:{' '}
                 {INCIDENT_DEADLINE_SUMMARY_LABEL}
               </Text>
-              <Link
-                href={REPOSITORY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                ソースコード（GitHub）
-                <ExternalLinkIcon width={12} height={12} aria-hidden="true" />
-              </Link>
+              <Flex gap="4" wrap="wrap" align="center">
+                <Link href="/analysis/" weight="medium" className="footer-link">
+                  事後分析レポート（/analysis/）
+                </Link>
+                <Link
+                  href={REPOSITORY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link"
+                >
+                  ソースコード（GitHub）
+                  <ExternalLinkIcon width={12} height={12} aria-hidden="true" />
+                </Link>
+              </Flex>
             </div>
             <Text as="p" className="footer-disclaimer">
               本ツールは、公開情報をもとに作成した非公式のチェッカーです。セコムトラストシステムズ株式会社、国立情報学研究所、株式会社日本レジストリサービスとは関係ありません。
