@@ -229,7 +229,7 @@ export default function Checker() {
                 <Text as="p" size="2">
                   認証局側の失効処理は2026年12月26日に全件完了しましたが、Webサーバー側で旧証明書のまま残っているサイト（CRL/OCSP上は失効済みでもChrome等では警告が出ないケース）が現在も一部残存しています。全体の傾向分析は{" "}
                   <Link href="/analysis/" weight="bold">
-                    インシデント事後分析レポート（/analysis/）
+                    インシデント事後分析レポート
                   </Link>
                   {" "}をご覧ください。
                 </Text>
@@ -744,7 +744,7 @@ export default function Checker() {
               </Text>
               <Flex gap="4" wrap="wrap" align="center">
                 <Link href="/analysis/" weight="medium" className="footer-link">
-                  事後分析レポート（/analysis/）
+                  事後分析レポート
                 </Link>
                 <Link
                   href={REPOSITORY_URL}

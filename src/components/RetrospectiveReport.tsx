@@ -139,9 +139,6 @@ export default function RetrospectiveReport() {
                 </Box>
               </Flex>
               <div className="header-nav">
-                <Link href="/" size="2" weight="bold" className="header-link">
-                  ← チェッカー
-                </Link>
                 <Link href="#part-matrix" color="gray" size="2" className="header-link header-nav-jump">
                   CA×分野
                 </Link>
@@ -194,7 +191,7 @@ export default function RetrospectiveReport() {
                 <Text as="p" size="2">
                   ただしWebサーバー側で旧証明書が未差し替えのまま残っているサイトが現在も全体の 2.4%（go.jpでは 11.3%）確認されています。個別FQDNのリアルタイム確認は{" "}
                   <Link href="/" weight="bold">
-                    トップページの再発行チェッカー（/）
+                    トップページの再発行チェッカー
                   </Link>
                   {" "}から実行できます。
                 </Text>
@@ -1148,7 +1145,7 @@ export default function RetrospectiveReport() {
                   <Button asChild size="3">
                     <a href="/" style={{ textDecoration: "none" }}>
                       <MagnifyingGlassIcon width={16} height={16} aria-hidden="true" />
-                      チェッカーを開く（/）
+                      チェッカーを開く
                     </a>
                   </Button>
                 </Flex>
@@ -1210,7 +1207,7 @@ export default function RetrospectiveReport() {
               </Text>
               <Flex gap="4" wrap="wrap" align="center">
                 <Link href="/" weight="medium" className="footer-link">
-                  証明書チェッカー（/）
+                  証明書チェッカー
                 </Link>
                 <Link
                   href={REPOSITORY_URL}
