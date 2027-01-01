@@ -151,8 +151,8 @@ export default function RetrospectiveReport() {
                 <Link href="#part-migration" color="gray" size="2" className="header-link header-nav-jump">
                   更新・移行
                 </Link>
-                <Link href="#part-seminar" color="gray" size="2" className="header-link header-nav-jump">
-                  20分発表構成
+                <Link href="#part-summary" color="gray" size="2" className="header-link header-nav-jump">
+                  まとめ
                 </Link>
                 <Link
                   href={REPOSITORY_URL}
@@ -214,8 +214,8 @@ export default function RetrospectiveReport() {
               <a className="toc-chip" href="#part-migration">
                 <span className="toc-chip-num">3</span>更新 vs 他社CA移行・OV→DV変化
               </a>
-              <a className="toc-chip" href="#part-seminar">
-                <span className="toc-chip-num">発表</span>20分セミナー構成案・教訓
+              <a className="toc-chip" href="#part-summary">
+                <span className="toc-chip-num">まとめ</span>要点と5つの教訓
               </a>
               <a className="toc-chip" href="/">
                 <span className="toc-chip-num">確認</span>チェッカー（トップへ）
@@ -337,7 +337,7 @@ export default function RetrospectiveReport() {
 
             {/* Introduction / Background Section */}
             <section className="section section-anchor" id="part-background" aria-labelledby="bg-heading">
-              <span className="part-eyebrow">導入（セミナー目安：0:00〜4:00）</span>
+              <span className="part-eyebrow">導入</span>
               <Heading as="h2" size="5" id="bg-heading" className="section-heading">
                 インシデントの技術的原因と「一括失効」決定までの経緯
               </Heading>
@@ -410,7 +410,7 @@ export default function RetrospectiveReport() {
                     </li>
                     <li className="timeline-item">
                       <span className="timeline-date">2026-12-18</span>
-                      <span className="timeline-body">JPRSが12/19・12/22・12/26の3段階スケジュールを発表。SECOMも重要インフラ等の12/26延期をBugzillaで報告（NIIも12/21に一部12/26延期を公表）。</span>
+                      <span className="timeline-body">JPRSが12/19・12/22・12/26の3段階スケジュールを公表。SECOMも重要インフラ等の12/26延期をBugzillaで報告（NIIも12/21に一部12/26延期を公表）。</span>
                     </li>
                     <li className="timeline-item">
                       <span className="timeline-date">2026-12-19（第1波）</span>
@@ -439,7 +439,7 @@ export default function RetrospectiveReport() {
 
             {/* Part 1: Intermediate CA x Sector Distribution */}
             <section className="section section-anchor" id="part-matrix" aria-labelledby="matrix-heading">
-              <span className="part-eyebrow">分析パート 1（セミナー目安：4:00〜9:00）</span>
+              <span className="part-eyebrow">分析パート 1</span>
               <Heading as="h2" size="5" id="matrix-heading" className="section-heading">
                 どの中間CAに・どの分野のドメイン名の失効対象があったか
               </Heading>
@@ -613,7 +613,7 @@ export default function RetrospectiveReport() {
 
             {/* Part 2: Revocation Waves & CRL/OCSP Observation */}
             <section className="section section-anchor" id="part-revocation" aria-labelledby="rev-heading">
-              <span className="part-eyebrow">分析パート 2（セミナー目安：9:00〜14:00）</span>
+              <span className="part-eyebrow">分析パート 2</span>
               <Heading as="h2" size="5" id="rev-heading" className="section-heading">
                 どの中間CAで・いつ失効がされたか（CRL / OCSP 56回観測と公式報告の照合）
               </Heading>
@@ -788,7 +788,7 @@ export default function RetrospectiveReport() {
 
             {/* Part 3: Post-Revocation Renewal vs CA Migration */}
             <section className="section section-anchor" id="part-migration" aria-labelledby="mig-heading">
-              <span className="part-eyebrow">分析パート 3（セミナー目安：14:00〜18:00・ハイライト）</span>
+              <span className="part-eyebrow">分析パート 3</span>
               <Heading as="h2" size="5" id="mig-heading" className="section-heading">
                 そのまま更新したか・ほかのCAへ移行したか（事後TLS 1,572件層化調査）
               </Heading>
@@ -1064,43 +1064,42 @@ export default function RetrospectiveReport() {
               </Card>
             </section>
 
-            {/* Part 4: 20-Minute Security Seminar Structure & Takeaways */}
-            <section className="section section-anchor" id="part-seminar" aria-labelledby="seminar-heading">
-              <span className="part-eyebrow">まとめ・発表ガイド（セミナー目安：18:00〜20:00）</span>
-              <Heading as="h2" size="5" id="seminar-heading" className="section-heading">
-                セキュリティ20分セミナー 発表構成案と5つの教訓
+            {/* Summary & Practical Lessons */}
+            <section className="section section-anchor" id="part-summary" aria-labelledby="summary-heading">
+              <Heading as="h2" size="5" id="summary-heading" className="section-heading">
+                まとめ
               </Heading>
               <Text as="p" className="section-lead">
-                本ページの分析結果を社内勉強会やセキュリティセミナー（20分枠）でそのまま発表できるよう、時間配分と各パートの論点・持ち帰り教訓を整理しました。
+                本ページの分析結果の要点と、証明書運用に向けた5つの実務的教訓を整理しました。
               </Text>
 
-              <div className="seminar-grid">
-                <Card size="2" className="seminar-card">
-                  <Badge color="teal" size="1" mb="2">00:00 – 04:00（4分）</Badge>
+              <div className="summary-grid">
+                <Card size="2" className="summary-card">
+                  <Badge color="teal" size="1" mb="2">導入</Badge>
                   <Heading as="h3" size="3" mb="1">1. なぜ15万枚の緊急失効が起きたのか</Heading>
                   <Text as="p" size="2" color="gray">
-                    Java SHA1PRNGへの起動時刻シード明示注入と2019年レビューの盲点（長さ127bit≠エントロピー）を解説。さらに「実害なし・失効不要」としたSECOM解釈に対し、MozillaがTLS BRのCSPRNG定義と5日以内失効義務を厳格適用したガバナンス上の転換点を示す。
+                    Java SHA1PRNGへの起動時刻シード明示注入と2019年レビューの盲点（長さ127bit≠エントロピー）が技術的要因でした。また「実害なし・失効不要」とした当初解釈に対し、MozillaがTLS BRのCSPRNG定義と5日以内失効義務を適用したことが一括失効の転換点となりました。
                   </Text>
                 </Card>
-                <Card size="2" className="seminar-card">
-                  <Badge color="blue" size="1" mb="2">04:00 – 09:00（5分）</Badge>
+                <Card size="2" className="summary-card">
+                  <Badge color="blue" size="1" mb="2">パート 1</Badge>
                   <Heading as="h3" size="3" mb="1">2. 13中間CA × ドメイン分野の影響マップ</Heading>
                   <Text as="p" size="2" color="gray">
-                    同じSECOM基盤でも NII UPKI＝大学（ac.jp 90%）、SECOM直販＝行政・自治体・企業OV（lg.jp全体の91%超）、JPRS＝民間・商用Web（90%）と完全に分かれていた構造を提示。crt.sh遅延とprecert 2.6万件、ECC未使用局の実態も補足。
+                    同じSECOM基盤でも NII UPKI＝大学（ac.jp 90%）、SECOM直販＝行政・自治体・企業OV（lg.jp全体の91%超）、JPRS＝民間・商用Web（90%）と利用者層が明確に分かれていました。実運用でのECC対象はNII UPKIのみです。
                   </Text>
                 </Card>
-                <Card size="2" className="seminar-card">
-                  <Badge color="red" size="1" mb="2">09:00 – 14:00（5分）</Badge>
+                <Card size="2" className="summary-card">
+                  <Badge color="red" size="1" mb="2">パート 2</Badge>
                   <Heading as="h3" size="3" mb="1">3. CRL/OCSP 56回観測で見えた3段階失効</Heading>
                   <Text as="p" size="2" color="gray">
-                    12/19第1波（8.8万件）、12/22第2波（JPRSのみ10,855件）、12/26最終波（SECOM 2,339件＋NII 1,754件）の非対称な波形と、公式報告との秒単位の一致（13:14:17 JST完了・99.98%がsuperseded）を実測グラフで示す。
+                    12/19第1波（8.8万件）、12/22第2波（JPRSのみ10,855件）、12/26最終波（SECOM 2,339件＋NII 1,754件）とブランドごとに異なる失効波形が確認され、13:14:17 JSTの完了時刻や件数は公式報告と秒単位で一致しました（99.98%がsuperseded）。
                   </Text>
                 </Card>
-                <Card size="2" className="seminar-card">
-                  <Badge color="amber" size="1" mb="2">14:00 – 20:00（6分）</Badge>
+                <Card size="2" className="summary-card">
+                  <Badge color="amber" size="1" mb="2">パート 3</Badge>
                   <Heading as="h3" size="3" mb="1">4. 事後TLS 1,572件調査と今後の備え</Heading>
                   <Text as="p" size="2" color="gray">
-                    JPRS/NIIの新世代CA移行（8〜9割）対SECOM直販のGlobalSign 6か月DV一時切替（約6割・自治体の71%がOV→DV化）、旧DVからのLet’s Encrypt流出（15%）、CT発行済みでもサーバー未reloadで失効した落とし穴、そして2027年3月・7月の満了集中を警告して締める。
+                    JPRS・NIIでは8〜9割が自ブランドの新世代CAへ移行した一方、SECOM直販ではGlobalSign 6か月DVへの一時切替が約6割を占め、自治体で71%がOV→DV化しました。未反映・未差替えの残存や、2027年3月・7月の満了集中への備えが今後の課題です。
                   </Text>
                 </Card>
               </div>

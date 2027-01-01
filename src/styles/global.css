@@ -651,13 +651,13 @@ body {
   color: var(--gray-11);
 }
 
-.seminar-grid {
+.summary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.seminar-card {
+.summary-card {
   height: 100%;
   border-left: 3px solid #0f766e;
 }
@@ -685,7 +685,7 @@ body {
     text-align: left;
   }
 
-  .seminar-grid {
+  .summary-grid {
     grid-template-columns: 1fr;
   }
 
