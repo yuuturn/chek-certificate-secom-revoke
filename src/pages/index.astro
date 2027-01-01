@@ -5,6 +5,10 @@ import Checker from '../components/Checker';
 export const prerender = true;
 ---
 
-<Layout>
+<Layout
+  title="SECOM証明書の失効チェック｜TLS再発行チェッカー"
+  description="実際のTLS接続から発行元CAと証明書の発行日時を確認。SECOM証明書インシデントの再発行対象かをチェックする非公式ツールです。"
+  ogImageAlt="SECOM証明書の失効チェック。TLS接続で再発行対象かを確認する非公式ツール。"
+>
   <Checker client:load />
 </Layout>
