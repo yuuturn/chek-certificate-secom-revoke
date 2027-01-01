@@ -125,13 +125,16 @@ export default function RetrospectiveReport() {
         <header className="site-header">
           <Container size="3" px={{ initial: "4", sm: "5" }}>
             <Flex align="center" justify="between" gap="4" className="header-inner">
-              <Flex align="center" gap="2">
+              <Flex align="center" gap="2" className="brand-group">
                 <span className="brand-mark" aria-hidden="true">
                   <LockClosedIcon width={18} height={18} />
                 </span>
-                <Box>
+                <Box className="brand-text">
                   <Text as="p" className="brand-name">
-                    SECOM(セコムパスポート・JPRS・NII UPKI)証明書 事後分析レポート
+                    <span className="brand-name-full">
+                      SECOM(セコムパスポート・JPRS・NII UPKI)証明書 事後分析レポート
+                    </span>
+                    <span className="brand-name-short">SECOM証明書 事後分析レポート</span>
                   </Text>
                   <Text as="p" size="1" color="gray" className="brand-sub">
                     非公式・公開情報 / CT・CRL・OCSP・事後TLS実測ベース
@@ -139,18 +142,6 @@ export default function RetrospectiveReport() {
                 </Box>
               </Flex>
               <div className="header-nav">
-                <Link href="#part-matrix" color="gray" size="2" className="header-link header-nav-jump">
-                  CA×分野
-                </Link>
-                <Link href="#part-revocation" color="gray" size="2" className="header-link header-nav-jump">
-                  失効波形
-                </Link>
-                <Link href="#part-migration" color="gray" size="2" className="header-link header-nav-jump">
-                  更新・移行
-                </Link>
-                <Link href="#part-summary" color="gray" size="2" className="header-link header-nav-jump">
-                  まとめ
-                </Link>
                 <Link
                   href={REPOSITORY_URL}
                   target="_blank"
