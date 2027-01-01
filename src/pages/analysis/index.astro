@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RetrospectiveReport from '../../components/RetrospectiveReport';
+
+export const prerender = true;
+---
+
+<Layout
+  title="SECOM証明書一括失効 事後分析レポート（セコムパスポート・JPRS・NII UPKI）"
+  description="SECOMのシリアル番号生成不備（Bugzilla 2096366 / 2104473）における13中間CA×分野別の影響構造、CRL/OCSP 56回観測による失効推移、1,572件の事後TLS調査による更新・他社CA移行傾向をまとめた非公式分析レポートです。"
+>
+  <RetrospectiveReport client:load />
+</Layout>

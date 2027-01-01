@@ -1,13 +1,13 @@
-# SECOM サーバー証明書 再発行チェッカー
+# SECOM サーバー証明書 再発行チェッカー & 事後分析レポート
 
-SECOM Trust Systems のシリアル番号生成不備（[Mozilla Bugzilla 2096366](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366)）により失効対象となる **SSL/TLS サーバー証明書** かどうかを判定する、Cloudflare Workers 上の非公式チェッカーです。
+SECOM Trust Systems のシリアル番号生成不備（[Mozilla Bugzilla 2096366](https://bugzilla.mozilla.org/show_bug.cgi?id=2096366) / [Bugzilla 2104473](https://bugzilla.mozilla.org/show_bug.cgi?id=2104473)）により失効対象となった **SSL/TLS サーバー証明書** を実際の TLS 接続で確認するチェッカー（`/`）と、失効完了後の全体傾向をまとめた**インシデント事後分析レポート**（`/analysis/`）です。
 
-FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象サイトの指定ポート（`example.com:8443` または `https://example.com:8443` のように指定可能。省略時は 443 番）へ直接 TLS 接続し、サーバーが提示した証明書チェーンを取得します。リーフ証明書の issuer CN と notBefore（有効期間の開始日時）を、対象中間 CA と発行日時の境界に照合して、次のどちらかを表示します。
-
-- **再発行が必要** — 対象の中間 CA から、失効対象期間内に発行された証明書
-- **問題なし** — 対象外の CA、または対象 CA でも境界以降に発行された証明書
-
-**公開 URL:** https://secom-cert-reissue-checker.yuuturn5.workers.dev
+- **トップページ（チェッカー）:** https://secom-cert-reissue-checker.yuuturn5.workers.dev/
+  - FQDN を入力して「チェック」を押すと、Cloudflare Worker が対象サイトの指定ポート（省略時は 443 番）へ直接 TLS 接続し、失効対象の旧証明書が現在もサーバー上に残っていないかを判定します。
+- **事後分析レポート:** https://secom-cert-reissue-checker.yuuturn5.workers.dev/analysis/
+  - **13中間CA × 10ドメイン分野の影響構造**（`analysis/bugzilla-2096366-tls/`：CT一致 57,101件・未ペアprecert 26,716件）
+  - **CRL / OCSP 56回定点観測による失効推移**（`analysis/revocation-observation/`：12/19・12/22・12/26の3段階失効波、公式報告との秒単位照合、失効理由コード分析）
+  - **失効完了後の更新・他社CA移行調査**（`analysis/post-revocation-survey/`：有効期限内FQDN 1,572件の層化TLS実測による同一CA更新・新世代CA移行・GlobalSign一時切替DV / Let's Encrypt等への移行・OV→DV変化・2027年3月/7月の満了集中分析）
 
 ![チェック結果の例](docs/screenshot.png)
 
