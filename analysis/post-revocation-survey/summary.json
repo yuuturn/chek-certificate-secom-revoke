@@ -26,14 +26,15 @@
     "surveyEligibleFqdns": 32210,
     "surveySampledFqdns": 1572,
     "surveyStrataCount": 77,
-    "surveyActiveTls": 1055,
+    "surveyActiveTls": 1054,
     "surveyUnreachable": 500,
     "surveyExcludedMismatch": 17,
+    "surveyExpiredAtSurvey": 1,
     "surveyRawCounts": {
       "sameCa": 303,
       "sameBrandNewCa": 410,
       "secomTempGlobalSign": 162,
-      "otherExternalCa": 155,
+      "otherExternalCa": 154,
       "stillRevoked": 25
     },
     "surveyWeightedPct": {
@@ -54,13 +55,13 @@
       "SECOM": 9
     },
     "keyAlgShift": {
-      "RSA->RSA": 935,
+      "RSA->RSA": 934,
       "RSA->ECC": 48,
       "ECC->RSA": 6,
       "ECC->ECC": 41
     },
-    "wildcardAdoptedCount": 25,
-    "replacedTotal": 1030
+    "wildcardAdoptedCount": 24,
+    "replacedTotal": 1029
   },
   "bugzillaProgress": [
     {
@@ -251,6 +252,7 @@
         "activeTls": 236,
         "unreachable": 32,
         "excludedMismatch": 2,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 184,
         "secomTempGlobalSign": 0,
@@ -359,6 +361,7 @@
         "activeTls": 140,
         "unreachable": 22,
         "excludedMismatch": 2,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 132,
         "secomTempGlobalSign": 0,
@@ -464,6 +467,7 @@
         "activeTls": 141,
         "unreachable": 19,
         "excludedMismatch": 1,
+        "expiredAtSurvey": 0,
         "sameCa": 125,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 0,
@@ -572,6 +576,7 @@
         "activeTls": 22,
         "unreachable": 3,
         "excludedMismatch": 0,
+        "expiredAtSurvey": 0,
         "sameCa": 17,
         "sameBrandNewCa": 1,
         "secomTempGlobalSign": 0,
@@ -665,6 +670,7 @@
         "activeTls": 0,
         "unreachable": 0,
         "excludedMismatch": 0,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 0,
@@ -728,6 +734,7 @@
         "activeTls": 0,
         "unreachable": 0,
         "excludedMismatch": 0,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 0,
@@ -799,6 +806,7 @@
         "activeTls": 149,
         "unreachable": 71,
         "excludedMismatch": 3,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 8,
         "secomTempGlobalSign": 99,
@@ -908,6 +916,7 @@
         "activeTls": 143,
         "unreachable": 72,
         "excludedMismatch": 5,
+        "expiredAtSurvey": 0,
         "sameCa": 47,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 63,
@@ -1011,6 +1020,7 @@
         "activeTls": 0,
         "unreachable": 0,
         "excludedMismatch": 0,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 0,
@@ -1084,6 +1094,7 @@
         "activeTls": 116,
         "unreachable": 131,
         "excludedMismatch": 1,
+        "expiredAtSurvey": 0,
         "sameCa": 100,
         "sameBrandNewCa": 3,
         "secomTempGlobalSign": 0,
@@ -1190,6 +1201,7 @@
         "activeTls": 15,
         "unreachable": 12,
         "excludedMismatch": 0,
+        "expiredAtSurvey": 0,
         "sameCa": 14,
         "sameBrandNewCa": 0,
         "secomTempGlobalSign": 0,
@@ -1278,15 +1290,16 @@
       },
       "survey": {
         "sampled": 150,
-        "activeTls": 61,
+        "activeTls": 60,
         "unreachable": 87,
         "excludedMismatch": 2,
+        "expiredAtSurvey": 1,
         "sameCa": 0,
         "sameBrandNewCa": 52,
         "secomTempGlobalSign": 0,
-        "otherExternalCa": 6,
+        "otherExternalCa": 5,
         "stillRevoked": 3,
-        "keptOvEv": 53,
+        "keptOvEv": 52,
         "shiftedToDv": 5,
         "topDestinations": [
           {
@@ -1299,10 +1312,6 @@
           },
           {
             "name": "Google Trust Services",
-            "count": 1
-          },
-          {
-            "name": "DigiCert / GeoTrust / RapidSSL",
             "count": 1
           }
         ],
@@ -1386,6 +1395,7 @@
         "activeTls": 32,
         "unreachable": 51,
         "excludedMismatch": 1,
+        "expiredAtSurvey": 0,
         "sameCa": 0,
         "sameBrandNewCa": 30,
         "secomTempGlobalSign": 0,
@@ -1443,6 +1453,7 @@
       "survey": {
         "sampled": 394,
         "activeTls": 200,
+        "expiredAtSurvey": 0,
         "sameCa": 96,
         "sameBrandNewCa": 74,
         "secomTempGlobalSign": 8,
@@ -1484,14 +1495,15 @@
       "eligibleActiveFqdns": 1405,
       "survey": {
         "sampled": 106,
-        "activeTls": 62,
+        "activeTls": 61,
+        "expiredAtSurvey": 1,
         "sameCa": 15,
         "sameBrandNewCa": 17,
         "secomTempGlobalSign": 13,
-        "otherExternalCa": 10,
+        "otherExternalCa": 9,
         "stillRevoked": 7,
-        "origOvCount": 47,
-        "origOvKeptOvEv": 25,
+        "origOvCount": 46,
+        "origOvKeptOvEv": 24,
         "origOvShiftedDv": 22,
         "topDestinations": [
           {
@@ -1527,6 +1539,7 @@
       "survey": {
         "sampled": 73,
         "activeTls": 64,
+        "expiredAtSurvey": 0,
         "sameCa": 6,
         "sameBrandNewCa": 13,
         "secomTempGlobalSign": 31,
@@ -1569,6 +1582,7 @@
       "survey": {
         "sampled": 45,
         "activeTls": 27,
+        "expiredAtSurvey": 0,
         "sameCa": 3,
         "sameBrandNewCa": 14,
         "secomTempGlobalSign": 7,
@@ -1611,6 +1625,7 @@
       "survey": {
         "sampled": 293,
         "activeTls": 211,
+        "expiredAtSurvey": 0,
         "sameCa": 40,
         "sameBrandNewCa": 107,
         "secomTempGlobalSign": 33,
@@ -1653,6 +1668,7 @@
       "survey": {
         "sampled": 77,
         "activeTls": 56,
+        "expiredAtSurvey": 0,
         "sameCa": 14,
         "sameBrandNewCa": 19,
         "secomTempGlobalSign": 16,
@@ -1695,6 +1711,7 @@
       "survey": {
         "sampled": 67,
         "activeTls": 50,
+        "expiredAtSurvey": 0,
         "sameCa": 14,
         "sameBrandNewCa": 14,
         "secomTempGlobalSign": 6,
@@ -1737,6 +1754,7 @@
       "survey": {
         "sampled": 246,
         "activeTls": 194,
+        "expiredAtSurvey": 0,
         "sameCa": 56,
         "sameBrandNewCa": 79,
         "secomTempGlobalSign": 29,
@@ -1779,6 +1797,7 @@
       "survey": {
         "sampled": 196,
         "activeTls": 133,
+        "expiredAtSurvey": 0,
         "sameCa": 44,
         "sameBrandNewCa": 47,
         "secomTempGlobalSign": 14,
@@ -1821,6 +1840,7 @@
       "survey": {
         "sampled": 75,
         "activeTls": 58,
+        "expiredAtSurvey": 0,
         "sameCa": 15,
         "sameBrandNewCa": 26,
         "secomTempGlobalSign": 5,
@@ -2528,7 +2548,7 @@
     {
       "name": "GlobalSign",
       "count": 168,
-      "shareOfExternalPct": 53.0,
+      "shareOfExternalPct": 53.2,
       "shareOfActivePct": 15.9
     },
     {
@@ -2539,9 +2559,9 @@
     },
     {
       "name": "DigiCert / GeoTrust / RapidSSL",
-      "count": 37,
-      "shareOfExternalPct": 11.7,
-      "shareOfActivePct": 3.5
+      "count": 36,
+      "shareOfExternalPct": 11.4,
+      "shareOfActivePct": 3.4
     },
     {
       "name": "Amazon Trust Services (ACM)",
@@ -2578,7 +2598,7 @@
     {
       "name": "JPRS",
       "count": 470,
-      "pct": 44.5
+      "pct": 44.6
     },
     {
       "name": "NII UPKI",
@@ -2602,8 +2622,8 @@
     },
     {
       "name": "DigiCert / GeoTrust / RapidSSL",
-      "count": 37,
-      "pct": 3.5
+      "count": 36,
+      "pct": 3.4
     },
     {
       "name": "失効済み証明書を継続提示",
@@ -2680,13 +2700,6 @@
       "secomTempGs": 161,
       "externalOther": 25,
       "total": 295
-    },
-    {
-      "month": "2027-08以降",
-      "sameOrBrand": 0,
-      "secomTempGs": 0,
-      "externalOther": 1,
-      "total": 1
     }
   ],
   "probeArchetypes": [

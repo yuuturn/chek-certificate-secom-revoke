@@ -117,6 +117,7 @@ export default function RetrospectiveReport() {
 
   const rawTotalActive = overview.surveyActiveTls;
   const rawCounts = overview.surveyRawCounts;
+  const externalMigrationTotal = rawCounts.secomTempGlobalSign + rawCounts.otherExternalCa;
 
   return (
     <Theme asChild appearance="light" accentColor="teal" grayColor="slate" radius="none">
@@ -792,12 +793,12 @@ export default function RetrospectiveReport() {
                 そのまま更新したか・ほかのCAへ移行したか（事後TLS 1,572件層化調査）
               </Heading>
               <Text as="p" className="section-lead">
-                自然満了の影響を除外するため、元の有効期限（notAfter）が2027年1月5日以降だった非ワイルドカード対象FQDN母集団（32,210件）から全77セル（10中間CA×10分野）を層化無作為抽出した 1,572件に対し、失効完了後の 2027年1月2日にTLS接続調査を実施しました（有効TLS応答 1,055件）。
+                自然満了の影響を除外するため、元の有効期限（notAfter）が2027年1月5日以降だった非ワイルドカード対象FQDN母集団（32,210件）から全77セル（10中間CA×10分野）を層化無作為抽出した 1,572件に対し、失効完了後の 2027年1月2日にTLS接続調査を実施しました（TLS接続応答 {fmt(overview.surveyActiveTls + overview.surveyExpiredAtSurvey)}件のうち、調査日開始前に期限切れの証明書 {fmt(overview.surveyExpiredAtSurvey)}件を除いた有効TLS応答 {fmt(rawTotalActive)}件）。
               </Text>
 
               <Card size="3" mb="4">
                 <Heading as="h3" size="4" mb="1">
-                  有効TLS応答 1,055件の事後ステータス全体内訳
+                  有効TLS応答 {fmt(rawTotalActive)}件の事後ステータス全体内訳
                 </Heading>
                 <Text as="p" size="2" color="gray" mb="3">
                   全体の 67.6%（母集団重み付け推定 71.6%）が同一ブランド内で更新または新世代CAへ移行し、30.0%（同 25.8%）が別認証局へ移行、2.4%（25件、同 2.6%）が失効済み旧証明書を継続提示していました。
@@ -838,7 +839,7 @@ export default function RetrospectiveReport() {
                   <Tabs.List size="2">
                     <Tabs.Trigger value="by-ca">元の発行中間CA別の移行傾向（10局）</Tabs.Trigger>
                     <Tabs.Trigger value="by-sector">ドメイン分野別の移行傾向・OV→DV変化（10区分）</Tabs.Trigger>
-                    <Tabs.Trigger value="ext-ranking">移行先CAランキング（317件内訳）</Tabs.Trigger>
+                    <Tabs.Trigger value="ext-ranking">移行先CAランキング（{fmt(externalMigrationTotal)}件内訳）</Tabs.Trigger>
                   </Tabs.List>
 
                   <Box pt="4">
@@ -969,7 +970,7 @@ export default function RetrospectiveReport() {
 
                     <Tabs.Content value="ext-ranking">
                       <Text as="p" size="2" color="gray" mb="3">
-                        元のブランド以外へ移行した 317件の移行先内訳です。1位の GlobalSign（168件）のうち 162件は、SECOM直販の顧客向けに無償キャンペーンコードで提供された「クイック認証SSL（有効期間199日＝6か月DV、<Code size="1">GlobalSign GCC R46 DV TLS CA 2025</Code>）」でした。
+                        元のブランド以外へ移行した {fmt(externalMigrationTotal)}件の移行先内訳です。1位の GlobalSign（168件）のうち 162件は、SECOM直販の顧客向けに無償キャンペーンコードで提供された「クイック認証SSL（有効期間199日＝6か月DV、<Code size="1">GlobalSign GCC R46 DV TLS CA 2025</Code>）」でした。
                       </Text>
                       <div className="bar-list">
                         {externalDestinations.map((d) => (
@@ -1172,7 +1173,7 @@ export default function RetrospectiveReport() {
                   </li>
                   <li>
                     <strong>事後TLS移行調査（analysis/post-revocation-survey/）：</strong>
-                    2027-01-02 JST 時点で本来の有効期限（notAfter ≥ 2027-01-05Z）が残っていた非ワイルドカードFQDN 32,210件を母集団とし、10中間CA×10分野の全77セルから決定的ハッシュ順で層化抽出した 1,572件へ443番ポートTLS接続を行いました。外部インターネットから接続不可だった 500件（主に学内閉域・FW制限サーバー）およびSAN不一致・自己署名等 17件を除いた 1,055件を有効TLS応答として集計しています。またセキュリティ配慮のため、未差替えホストの個別FQDNは公開ページ上に掲載していません。
+                    2027-01-02 JST 時点で本来の有効期限（notAfter ≥ 2027-01-05Z）が残っていた非ワイルドカードFQDN 32,210件を母集団とし、10中間CA×10分野の全77セルから決定的ハッシュ順で層化抽出した 1,572件へ443番ポートTLS接続を行いました。外部から接続不可だった {fmt(overview.surveyUnreachable)}件、SAN不一致・自己署名等 {fmt(overview.surveyExcludedMismatch)}件に加え、調査日開始前に期限切れだった証明書 {fmt(overview.surveyExpiredAtSurvey)}件を除外し、残る {fmt(rawTotalActive)}件を証明書の提示状況の集計対象としています。なおTLS接続自体は成功していても期限切れの証明書が提示される場合があるため、接続成功のみをもって有効な更新とは扱いません。未差替えホストの個別FQDNはセキュリティ配慮から公開していません。
                   </li>
                 </ul>
               </Card>

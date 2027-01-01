@@ -12,6 +12,9 @@ OBS = ANALYSIS / "revocation-observation"
 BZ_DIR = ANALYSIS / "bugzilla-2096366-tls"
 TMP = ROOT / ".tmp"
 JST = timezone(timedelta(hours=9))
+# The source records only identify the survey date (JST), not each probe time.
+# Exclude certificates already expired before the earliest instant of 2027-01-02 JST.
+SURVEY_START_UTC = datetime(2027, 1, 1, 15, tzinfo=timezone.utc)
 
 PREFS = {
     "hokkaido","aomori","iwate","miyagi","akita","yamagata","fukushima",
@@ -284,13 +287,13 @@ def map_ca_family(issuer_o: str, issuer_cn: str) -> str:
     return "その他公開CA"
 
 ca_survey = defaultdict(lambda: {
-    "sampled": 0, "unreachable": 0, "excludedMismatch": 0, "activeTls": 0,
+    "sampled": 0, "unreachable": 0, "excludedMismatch": 0, "expiredAtSurvey": 0, "activeTls": 0,
     "sameCa": 0, "sameBrandNewCa": 0, "secomTempGlobalSign": 0, "otherExternalCa": 0, "stillRevoked": 0,
     "keptOvEv": 0, "shiftedToDv": 0, "dvToDv": 0, "dvToOvEv": 0,
     "destFamilies": Counter(), "destIntermediateCns": Counter(),
 })
 sec_survey = defaultdict(lambda: {
-    "sampled": 0, "unreachable": 0, "excludedMismatch": 0, "activeTls": 0,
+    "sampled": 0, "unreachable": 0, "excludedMismatch": 0, "expiredAtSurvey": 0, "activeTls": 0,
     "sameCa": 0, "sameBrandNewCa": 0, "secomTempGlobalSign": 0, "otherExternalCa": 0, "stillRevoked": 0,
     "origOvCount": 0, "origOvKeptOvEv": 0, "origOvShiftedDv": 0,
     "destFamilies": Counter(),
@@ -327,6 +330,13 @@ for r in survey_rows:
     if (not t["hostname_matches"]) or t["self_signed"] or t["issuer_cn"] == "NextDNS Blockpage Edge CA":
         ca_survey[slug]["excludedMismatch"] += 1
         sec_survey[sec]["excludedMismatch"] += 1
+        continue
+    # The collector performs a TLS handshake without certificate verification;
+    # do not count a matching but already-expired leaf as a successful renewal.
+    not_after = datetime.fromisoformat(t["not_after"].replace("Z", "+00:00"))
+    if not_after <= SURVEY_START_UTC:
+        ca_survey[slug]["expiredAtSurvey"] += 1
+        sec_survey[sec]["expiredAtSurvey"] += 1
         continue
 
     ca_survey[slug]["activeTls"] += 1
@@ -441,6 +451,7 @@ for c in cas:
             "activeTls": sv["activeTls"],
             "unreachable": sv["unreachable"],
             "excludedMismatch": sv["excludedMismatch"],
+            "expiredAtSurvey": sv["expiredAtSurvey"],
             "sameCa": sv["sameCa"],
             "sameBrandNewCa": sv["sameBrandNewCa"],
             "secomTempGlobalSign": sv["secomTempGlobalSign"],
@@ -470,6 +481,7 @@ for key, label, desc in SECTOR_DEFS:
         "survey": {
             "sampled": sv["sampled"],
             "activeTls": sv["activeTls"],
+            "expiredAtSurvey": sv["expiredAtSurvey"],
             "sameCa": sv["sameCa"],
             "sameBrandNewCa": sv["sameBrandNewCa"],
             "secomTempGlobalSign": sv["secomTempGlobalSign"],
@@ -539,6 +551,7 @@ retrospective = {
         "surveyActiveTls": total_active_tls,
         "surveyUnreachable": sum(v["unreachable"] for v in ca_survey.values()),
         "surveyExcludedMismatch": sum(v["excludedMismatch"] for v in ca_survey.values()),
+        "surveyExpiredAtSurvey": sum(v["expiredAtSurvey"] for v in ca_survey.values()),
         "surveyRawCounts": {
             "sameCa": sum(v["sameCa"] for v in ca_survey.values()),
             "sameBrandNewCa": sum(v["sameBrandNewCa"] for v in ca_survey.values()),

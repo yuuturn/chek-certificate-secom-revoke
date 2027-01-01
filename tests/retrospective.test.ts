@@ -46,19 +46,27 @@ describe('retrospective report dataset invariants', () => {
   it('reconciles stratified post-revocation TLS survey counts across CAs, sectors, and expiry months', () => {
     const { overview, caCatalog, sectorMatrix, externalDestinations, expiryHorizon, probeArchetypes } = report;
     expect(overview.surveySampledFqdns).toBe(1572);
-    expect(overview.surveyActiveTls + overview.surveyUnreachable + overview.surveyExcludedMismatch).toBe(1572);
+    expect(overview.surveyExpiredAtSurvey).toBe(1);
+    expect(overview.surveyActiveTls + overview.surveyUnreachable + overview.surveyExcludedMismatch + overview.surveyExpiredAtSurvey).toBe(1572);
 
     const rc = overview.surveyRawCounts;
+    expect(overview.surveyActiveTls).toBe(1054);
+    expect(overview.replacedTotal).toBe(1029);
+    expect(rc.otherExternalCa).toBe(154);
     const activeSum = rc.sameCa + rc.sameBrandNewCa + rc.secomTempGlobalSign + rc.otherExternalCa + rc.stillRevoked;
     expect(activeSum).toBe(overview.surveyActiveTls);
 
     const caSampleSum = caCatalog.reduce((acc, ca) => acc + ca.survey.sampled, 0);
     const caActiveSum = caCatalog.reduce((acc, ca) => acc + ca.survey.activeTls, 0);
+    const caExpiredSum = caCatalog.reduce((acc, ca) => acc + ca.survey.expiredAtSurvey, 0);
     expect(caSampleSum).toBe(1572);
     expect(caActiveSum).toBe(overview.surveyActiveTls);
+    expect(caExpiredSum).toBe(overview.surveyExpiredAtSurvey);
 
     const secActiveSum = sectorMatrix.reduce((acc, s) => acc + s.survey.activeTls, 0);
+    const secExpiredSum = sectorMatrix.reduce((acc, s) => acc + s.survey.expiredAtSurvey, 0);
     expect(secActiveSum).toBe(overview.surveyActiveTls);
+    expect(secExpiredSum).toBe(overview.surveyExpiredAtSurvey);
 
     const extTotal = externalDestinations.reduce((acc, d) => acc + d.count, 0);
     expect(extTotal).toBe(rc.secomTempGlobalSign + rc.otherExternalCa);
